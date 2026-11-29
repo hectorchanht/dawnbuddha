@@ -102,6 +102,7 @@ button{font:inherit;cursor:pointer}
   <div class="stats">
     <div class="stat"><b id="stDay">1</b><span id="lblDay"></span></div>
     <div class="stat"><b id="stWater">3</b><span id="lblWater"></span></div>
+    <div class="stat"><b id="stBank">0</b><span id="lblBank"></span></div>
     <div class="stat"><b id="stJoy">0</b><span id="lblJoy"></span></div>
     <div class="stat"><b id="stBloom">0</b><span id="lblBloom"></span></div>
   </div>
@@ -222,18 +223,28 @@ var CHAPTERS=[
  zhR:["我輕輕放開捉住我嗰隻手，好似放低一件珍貴嘅嘢。連呢個身都係和合之物 — 呢個唔係悲劇，係教法，終於完整。\n然後花園道門打開 — 而家輪到你個花園喇。你行過我嘅一生。你會喺你嘅一生種啲乜？","捉住？佢哋試過 — 人人都試。但一個要俾人捉住嘅老師，係失敗嘅老師。我笑住，最後一次指俾佢哋睇 — 唔係指我，係指佢哋自己腳下條路。","完？教法從來唔係一件可以完成嘅財產。佢哋係種子。我望住學生嘅面，見到處處都係花園，已經生長緊。夠喇。唔止夠。"],
  enTeach:"The journey ends where yours begins: the garden below is yours. Plant well.",zhTeach:"旅程喺你嘅一生開始嗰度結束：下面個花園係你嘅。好好種。"}
 ];
+var LIFE_SEEDS=[
+ {id:"ls1",icon:"🌟",en:"Seed of Beginning",zh:"開始之種",lessonEn:"Every great life begins as something small enough to hold in one hand.",lessonZh:"每個偉大嘅一生，開始嗰陣都細到一隻手攞得起。"},
+ {id:"ls2",icon:"❓",en:"Seed of the Question",zh:"問題之種",lessonEn:"A question you refuse to stop asking will walk you out of any palace.",lessonZh:"一個你拒絕停止發問嘅問題，會帶你行出任何宮殿。"},
+ {id:"ls3",icon:"👁️",en:"Seed of Seeing",zh:"看見之種",lessonEn:"Seeing things as they are is the first kindness you can do yourself.",lessonZh:"如實看見，係你俾自己嘅第一份慈悲。"},
+ {id:"ls4",icon:"🦁",en:"Seed of Courage",zh:"勇氣之種",lessonEn:"Courage is not having no fear. It is walking, with the fear, at night, quietly.",lessonZh:"勇氣唔係冇恐懼。係帶住恐懼，喺夜裡，靜靜咁行。"},
+ {id:"ls5",icon:"⚖️",en:"Seed of Balance",zh:"平衡之種",lessonEn:"The string sings only between too tight and too loose.",lessonZh:"琴弦只會喺太緊同太鬆之間唱歌。"},
+ {id:"ls6",icon:"🧘",en:"Seed of Stillness",zh:"靜觀之種",lessonEn:"Sit long enough, and the storm introduces itself — then leaves.",lessonZh:"坐得夠耐，風暴會自我介紹 — 然後離開。"},
+ {id:"ls7",icon:"📣",en:"Seed of Sharing",zh:"分享之種",lessonEn:"A truth kept is a seed unplanted. Shared, it feeds people you will never meet.",lessonZh:"收起嘅真相係未種嘅種子。分享出去，會餵飽你永遠唔會見到嘅人。"},
+ {id:"ls8",icon:"🍂",en:"Seed of Letting Go",zh:"放下之種",lessonEn:"Letting go is not losing. It is the hand opening — the way a flower does.",lessonZh:"放下唔係失去。係手打開 — 好似花開咁。"}
+];
 var T={
- en:{h1:"Live the Buddha's life. Learn by living it.",sub:"You are Siddhartha. Walk his whole life in first person — palace, four sights, the leaving, the hard years, the night under the tree — and learn the teachings from inside the moments that made them. Below the journey, your own practice garden waits.",status:"STATUS · v1 2026-11-29 — the Journey (8 first-person chapters) is playable now, with the Planting Game as your practice garden.",jWho:"YOU ARE SIDDHARTHA · THE JOURNEY",gardenTitle:"Your practice garden — the Planting Game",gardenHint:"Between chapters, tend your own field: plant a thought, water it with attention, gather what blooms.",journeyDone:"You have walked the whole life. The journey is complete — you may walk it again any time; it will feel different, because you are.",nextChapter:"Walk on →",replay:"Walk the life again",move:"Your move",day:"Day",water:"Attention 💧",joy:"Joy",bloom:"Blooms",pick:"1 · Choose a seed of mind:",plantHint:"Choose a seed above, then tap an empty plot to plant it.",waterHint:"Tap a planted plot to water it with 1 💧. Three waterings grow a bloom.",bloomHint:"A flower is blooming! Tap it to gather it and unlock a story.",tangleHint:"A tangle appeared. Tap it gently to untangle — nothing is killed, it becomes compost (+1 💧).",dayDone:"The day is done. Press “A new day” when you are ready.",btnDay:"☀️ A new day",btnBreathe:"🌬 Breathe (free 💧)",stories:"The Buddha's life — unlocked by your blooms",storiesHint:"Gather blooms to unlock the story, one chapter at a time.",locked:"Locked — gather a bloom to open.",endgoal:"Everyone, everywhere, learning the Buddha's wisdom through play — and coming away lighter: less suffering, more joy. Dawn Buddha is OpenSchool's flagship and Dawn's first game under the law NO KILLING, ONLY JOY. Free for everyone, forever; it runs and grows forever.",roadmap:["v0 live-init — founding promise, end goal, roadmap, honest status. ✅","First playable slice: the Planting Game — sow a thought, tend it, watch it grow. Karma taught as planting, never punishment. ✅ You are playing it.","The Buddha's life as a playable journey — you ARE Siddhartha, in first person, living every chapter and choosing inside it. ✅ You are walking it above.","The teachings woven deeper into play — Four Noble Truths, emptiness, compassion — discovered by playing.","Opens as OpenTeacher's first full subject; the canon keeps growing forever."],seedsTitle:"Two seeds it grows from",seed1t:"Emptiness is capacity — 空納萬有",seed1:"An empty plot is not nothing. It is room — room for the next seed. An empty mind is the same: keep it clear, and it can contain everything.",seed2t:"Karma is planted by mind — 業由心生",seed2:"The mind is a field; every thought is a seed with a future. This game teaches you to notice what you are planting — gently, by playing.",empty:"empty · capacity",tangled:"tangled thought",reset:"Start the garden over",logStart:"Welcome to your field. Empty plots are not nothing — they are capacity. Choose a seed to begin.",logPlanted:function(s){return "You planted "+s+". A thought is a seed with a future. Water it when you have attention to give."},logWatered:function(s,g){return s+" drinks. Growth "+g+"/3 — causes gather, quietly."},logNoWater:"No attention left today. Breathe once for +1 💧, or begin a new day.",logBloom:function(s){return s+" has bloomed! Tap it to gather the joy."},logGather:function(s,lesson){return "Gathered. +10 Joy. "+lesson},logTangle:"A tangled thought drifted in. Tangled is not bad — it is a seed you did not choose. Untangle it gently.",logUntangle:"Untangled, not destroyed. It becomes compost: +1 💧. Nothing in this garden is ever killed.",logBreathe:"Three slow breaths. The field settles. +1 💧.",logNewDay:function(d){return "Day "+d+". Attention refills to 3 💧. Everything grows at the speed of its causes."},logNoSeed:"Pick a seed first — the mind plants what it chooses.",logAllStories:"Every chapter is open. The garden is yours now — keep planting. It runs forever."},
- zh:{h1:"活一次佛陀嘅一生。活住嚟學。",sub:"你就係悉達多。以第一身行過佢成個人生 — 宮殿、四門、夜半出家、苦行、菩提樹下嗰夜 — 喺造就教法嘅每個時刻入面，由內在學識啲教法。旅程下面，係你自己嘅修行花園。",status:"現況 · v1 2026-11-29 — 「旅程」（8 章第一身章節）而家玩得，種子遊戲做你嘅修行花園。",jWho:"你係悉達多 · 旅程",gardenTitle:"你嘅修行花園 — 種子遊戲",gardenHint:"章節之間，照顧你自己塊田：種一個念頭，用注意力淋佢，收成開花嘅嘢。",journeyDone:"你行完成個一生喇。旅程完成 — 隨時可以再行一次；感覺會唔同，因為你唔同咗。",nextChapter:"繼續行 →",replay:"再行一次呢一生",move:"輪到你",day:"日子",water:"注意力 💧",joy:"喜悅",bloom:"開花",pick:"1 · 揀一粒心嘅種子：",plantHint:"喺上面揀一粒種子，再撳一塊空地種落去。",waterHint:"撳一棵已種嘅植物，用 1 💧 淋佢。淋三次就會開花。",bloomHint:"有花開喇！撳佢嚟收成，解鎖一個故事。",tangleHint:"出現咗一個纏結。輕輕撳佢嚟解開 — 冇嘢會俾殺死，佢會變成肥料（+1 💧）。",dayDone:"今日完喇。準備好就撳「新一日」。",btnDay:"☀️ 新一日",btnBreathe:"🌬 呼吸（免費 💧）",stories:"佛陀嘅一生 — 由你嘅花解鎖",storiesHint:"收成花朵，逐章解鎖故事。",locked:"未解鎖 — 收成一朵花嚟打開。",endgoal:"人人、處處，都可以透過遊戲學到佛陀嘅智慧 — 玩完之後心輕咗：少啲苦，多啲喜悅。Dawn Buddha 係 OpenSchool 旗艦，亦係 Dawn 喺「不殺生・只有喜悅」法之下嘅第一隻遊戲。永遠免費，永遠運行生長。",roadmap:["v0 live-init — 成立承諾、終極目標、路線圖、老實現況。✅","第一個可玩切片：種子遊戲 — 種念頭、照顧、睇住生長。業係種出嚟，唔係罰。✅ 你玩緊。","佛陀嘅一生做成可玩旅程 — 你就係悉達多，第一身，活每一章、喺入面做抉擇。✅ 你喺上面行緊。","教義更深織入玩法 — 四聖諦、空性、慈悲 — 玩住發現。","成為 OpenTeacher 第一個完整學科；典籍永遠生長。"],seedsTitle:"佢由兩粒種子長出嚟",seed1t:"空納萬有 — 空，係容量",seed1:"空地唔係冇嘢，係有位 — 有位俾下一粒種子。空嘅心都一樣：保持清淨，就裝得落萬有。",seed2t:"業由心生 — 業，係心種出嚟",seed2:"心係一塊田，每個念頭都係一粒有將來嘅種子。呢隻遊戲教你留意自己種緊乜 — 溫柔咁，玩住學。",empty:"空 · 容量",tangled:"纏結嘅念頭",reset:"重新開始個花園",logStart:"歡迎嚟到你塊田。空地唔係冇嘢 — 係容量。揀一粒種子開始啦。",logPlanted:function(s){return "你種咗「"+s+"」。念頭係一粒有將來嘅種子。有注意力嗰陣淋下佢。"},logWatered:function(s,g){return "「"+s+"」飲咗水。生長 "+g+"/3 — 因緣靜靜咁聚緊。"},logNoWater:"今日冇注意力剩喇。呼吸一次 +1 💧，或者開始新一日。",logBloom:function(s){return "「"+s+"」開花喇！撳佢嚟收起喜悅。"},logGather:function(s,lesson){return "收成咗。+10 喜悅。"+lesson},logTangle:"一個纏結嘅念頭飄咗入嚟。纏結唔係衰 — 只係一粒你冇揀過嘅種子。輕輕解開佢。",logUntangle:"解開咗，唔係消滅咗。佢變成肥料：+1 💧。呢個花園永遠唔殺生。",logBreathe:"慢慢呼吸三次。塊田靜落嚟。+1 💧。",logNewDay:function(d){return "第 "+d+" 日。注意力回滿 3 💧。萬物按因緣生長。"},logNoSeed:"先揀一粒種子 — 心種乜，係心自己揀嘅。",logAllStories:"所有章節都開晒。個花園而家係你嘅 — 繼續種落去，佢會永遠行。"}
+ en:{h1:"Live the Buddha's life. Learn by living it.",sub:"You are Siddhartha. Walk his whole life in first person — palace, four sights, the leaving, the hard years, the night under the tree — and learn the teachings from inside the moments that made them. Below the journey, your own practice garden waits.",status:"STATUS · v1 2026-11-29 — the Journey (8 first-person chapters) is playable now, with the Planting Game as your practice garden.",jWho:"YOU ARE SIDDHARTHA · THE JOURNEY",gardenTitle:"Your practice garden — the Planting Game",gardenHint:"Between chapters, tend your own field: plant a thought, water it with attention, gather what blooms.",journeyDone:"You have walked the whole life. The journey is complete — you may walk it again any time; it will feel different, because you are.",nextChapter:"Walk on →",replay:"Walk the life again",move:"Your move",day:"Day",water:"Attention 💧",bank:"Journey nourishment 💧",joy:"Joy",bloom:"Blooms",jAnswerFeed:"Your answer becomes nourishment: +1 💧 in your journey bank. What Siddhartha lived now waters your garden.",jSeedGrant:function(n){return "Chapter complete. The experience becomes a seed: you received the "+n+". Find it in your garden palette below — plant what he lived."},pick:"1 · Choose a seed of mind:",plantHint:"Choose a seed above, then tap an empty plot to plant it.",waterHint:"Tap a planted plot to water it with 1 💧. Three waterings grow a bloom.",bloomHint:"A flower is blooming! Tap it to gather it and unlock a story.",tangleHint:"A tangle appeared. Tap it gently to untangle — nothing is killed, it becomes compost (+1 💧).",dayDone:"The day is done. Press “A new day” when you are ready.",btnDay:"☀️ A new day",btnBreathe:"🌬 Breathe (free 💧)",stories:"The Buddha's life — unlocked by your blooms",storiesHint:"Gather blooms to unlock the story, one chapter at a time.",locked:"Locked — gather a bloom to open.",endgoal:"Everyone, everywhere, learning the Buddha's wisdom through play — and coming away lighter: less suffering, more joy. Dawn Buddha is OpenSchool's flagship and Dawn's first game under the law NO KILLING, ONLY JOY. Free for everyone, forever; it runs and grows forever.",roadmap:["v0 live-init — founding promise, end goal, roadmap, honest status. ✅","First playable slice: the Planting Game — sow a thought, tend it, watch it grow. Karma taught as planting, never punishment. ✅ You are playing it.","The Buddha's life as a playable journey — you ARE Siddhartha, in first person, living every chapter and choosing inside it. ✅ You are walking it above.","The teachings woven deeper into play — Four Noble Truths, emptiness, compassion — discovered by playing.","Opens as OpenTeacher's first full subject; the canon keeps growing forever."],seedsTitle:"Two seeds it grows from",seed1t:"Emptiness is capacity — 空納萬有",seed1:"An empty plot is not nothing. It is room — room for the next seed. An empty mind is the same: keep it clear, and it can contain everything.",seed2t:"Karma is planted by mind — 業由心生",seed2:"The mind is a field; every thought is a seed with a future. This game teaches you to notice what you are planting — gently, by playing.",empty:"empty · capacity",tangled:"tangled thought",reset:"Start the garden over",logStart:"Welcome to your field. Empty plots are not nothing — they are capacity. Choose a seed to begin.",logPlanted:function(s){return "You planted "+s+". A thought is a seed with a future. Water it when you have attention to give."},logWatered:function(s,g){return s+" drinks. Growth "+g+"/3 — causes gather, quietly."},logNoWater:"No attention left today. Breathe once for +1 💧, or begin a new day.",logBloom:function(s){return s+" has bloomed! Tap it to gather the joy."},logGather:function(s,lesson){return "Gathered. +10 Joy. "+lesson},logTangle:"A tangled thought drifted in. Tangled is not bad — it is a seed you did not choose. Untangle it gently.",logUntangle:"Untangled, not destroyed. It becomes compost: +1 💧. Nothing in this garden is ever killed.",logBreathe:"Three slow breaths. The field settles. +1 💧.",logNewDay:function(d){return "Day "+d+". Attention refills to 3 💧. Everything grows at the speed of its causes."},logNoSeed:"Pick a seed first — the mind plants what it chooses.",logAllStories:"Every chapter is open. The garden is yours now — keep planting. It runs forever."},
+ zh:{h1:"活一次佛陀嘅一生。活住嚟學。",sub:"你就係悉達多。以第一身行過佢成個人生 — 宮殿、四門、夜半出家、苦行、菩提樹下嗰夜 — 喺造就教法嘅每個時刻入面，由內在學識啲教法。旅程下面，係你自己嘅修行花園。",status:"現況 · v1 2026-11-29 — 「旅程」（8 章第一身章節）而家玩得，種子遊戲做你嘅修行花園。",jWho:"你係悉達多 · 旅程",gardenTitle:"你嘅修行花園 — 種子遊戲",gardenHint:"章節之間，照顧你自己塊田：種一個念頭，用注意力淋佢，收成開花嘅嘢。",journeyDone:"你行完成個一生喇。旅程完成 — 隨時可以再行一次；感覺會唔同，因為你唔同咗。",nextChapter:"繼續行 →",replay:"再行一次呢一生",move:"輪到你",day:"日子",water:"注意力 💧",bank:"旅程養分 💧",joy:"喜悅",bloom:"開花",jAnswerFeed:"你嘅答案變成養分：旅程水庫 +1 💧。悉達多活過嘅，而家淋你個花園。",jSeedGrant:function(n){return "章節完成。經歷變成一粒種子：你得到「"+n+"」。喺下面花園嘅種子列搵到佢 — 將佢活過嘅，種落去。"},pick:"1 · 揀一粒心嘅種子：",plantHint:"喺上面揀一粒種子，再撳一塊空地種落去。",waterHint:"撳一棵已種嘅植物，用 1 💧 淋佢。淋三次就會開花。",bloomHint:"有花開喇！撳佢嚟收成，解鎖一個故事。",tangleHint:"出現咗一個纏結。輕輕撳佢嚟解開 — 冇嘢會俾殺死，佢會變成肥料（+1 💧）。",dayDone:"今日完喇。準備好就撳「新一日」。",btnDay:"☀️ 新一日",btnBreathe:"🌬 呼吸（免費 💧）",stories:"佛陀嘅一生 — 由你嘅花解鎖",storiesHint:"收成花朵，逐章解鎖故事。",locked:"未解鎖 — 收成一朵花嚟打開。",endgoal:"人人、處處，都可以透過遊戲學到佛陀嘅智慧 — 玩完之後心輕咗：少啲苦，多啲喜悅。Dawn Buddha 係 OpenSchool 旗艦，亦係 Dawn 喺「不殺生・只有喜悅」法之下嘅第一隻遊戲。永遠免費，永遠運行生長。",roadmap:["v0 live-init — 成立承諾、終極目標、路線圖、老實現況。✅","第一個可玩切片：種子遊戲 — 種念頭、照顧、睇住生長。業係種出嚟，唔係罰。✅ 你玩緊。","佛陀嘅一生做成可玩旅程 — 你就係悉達多，第一身，活每一章、喺入面做抉擇。✅ 你喺上面行緊。","教義更深織入玩法 — 四聖諦、空性、慈悲 — 玩住發現。","成為 OpenTeacher 第一個完整學科；典籍永遠生長。"],seedsTitle:"佢由兩粒種子長出嚟",seed1t:"空納萬有 — 空，係容量",seed1:"空地唔係冇嘢，係有位 — 有位俾下一粒種子。空嘅心都一樣：保持清淨，就裝得落萬有。",seed2t:"業由心生 — 業，係心種出嚟",seed2:"心係一塊田，每個念頭都係一粒有將來嘅種子。呢隻遊戲教你留意自己種緊乜 — 溫柔咁，玩住學。",empty:"空 · 容量",tangled:"纏結嘅念頭",reset:"重新開始個花園",logStart:"歡迎嚟到你塊田。空地唔係冇嘢 — 係容量。揀一粒種子開始啦。",logPlanted:function(s){return "你種咗「"+s+"」。念頭係一粒有將來嘅種子。有注意力嗰陣淋下佢。"},logWatered:function(s,g){return "「"+s+"」飲咗水。生長 "+g+"/3 — 因緣靜靜咁聚緊。"},logNoWater:"今日冇注意力剩喇。呼吸一次 +1 💧，或者開始新一日。",logBloom:function(s){return "「"+s+"」開花喇！撳佢嚟收起喜悅。"},logGather:function(s,lesson){return "收成咗。+10 喜悅。"+lesson},logTangle:"一個纏結嘅念頭飄咗入嚟。纏結唔係衰 — 只係一粒你冇揀過嘅種子。輕輕解開佢。",logUntangle:"解開咗，唔係消滅咗。佢變成肥料：+1 💧。呢個花園永遠唔殺生。",logBreathe:"慢慢呼吸三次。塊田靜落嚟。+1 💧。",logNewDay:function(d){return "第 "+d+" 日。注意力回滿 3 💧。萬物按因緣生長。"},logNoSeed:"先揀一粒種子 — 心種乜，係心自己揀嘅。",logAllStories:"所有章節都開晒。個花園而家係你嘅 — 繼續種落去，佢會永遠行。"}
 };
 var L="en";
 var KEY="dawnbuddha-v1";
 var S;
-function fresh(){return {day:1,water:3,joy:0,blooms:0,unlocked:0,sel:null,plots:Array(9).fill(null),breathed:false,jch:0,jpicked:null}}
-function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.plots&&r.plots.length===9){if(typeof r.jch!=="number")r.jch=0;if(!("jpicked" in r))r.jpicked=null;return r}}catch(e){}return fresh()}
+function fresh(){return {day:1,water:3,joy:0,blooms:0,unlocked:0,sel:null,plots:Array(9).fill(null),breathed:false,jch:0,jpicked:null,bank:0,inv:{}}}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.plots&&r.plots.length===9){if(typeof r.jch!=="number")r.jch=0;if(!("jpicked" in r))r.jpicked=null;if(typeof r.bank!=="number")r.bank=0;if(!r.inv)r.inv={};return r}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
-function seedById(id){for(var i=0;i<SEEDS.length;i++)if(SEEDS[i].id===id)return SEEDS[i];return null}
+function seedById(id){for(var i=0;i<SEEDS.length;i++)if(SEEDS[i].id===id)return SEEDS[i];for(var j=0;j<LIFE_SEEDS.length;j++)if(LIFE_SEEDS[j].id===id)return LIFE_SEEDS[j];return null}
 function log(msg){document.getElementById("log").innerHTML="";var p=document.createElement("p");p.textContent=msg;document.getElementById("log").appendChild(p)}
 function hint(){var t=T[L];
  if(S.plots.some(function(p){return p&&p.type==="bloom"}))return t.bloomHint;
@@ -264,7 +275,7 @@ function renderJourney(){
    prompt.textContent=L==="en"?ch.enP:ch.zhP;
    (L==="en"?ch.enO:ch.zhO).forEach(function(o,i){
      var b=document.createElement("button");b.type="button";b.className="jchoice";b.textContent=o;
-     b.onclick=function(){S.jpicked=i;save();render()};
+     b.onclick=function(){S.jpicked=i;S.bank+=1;save();render();log(T[L].jAnswerFeed)};
      choices.appendChild(b)});
  }else{
    prompt.textContent="";
@@ -273,7 +284,7 @@ function renderJourney(){
    var tp=document.createElement("p");tp.className="jteach";tp.textContent=(L==="en"?ch.enTeach:ch.zhTeach);box.appendChild(tp);
    after.appendChild(box);
    var nb=document.createElement("button");nb.type="button";nb.className="jnext";nb.textContent=t.nextChapter;
-   nb.onclick=function(){S.jch+=1;S.jpicked=null;S.joy+=15;if(S.unlocked<STORIES.length&&S.jch>S.unlocked)S.unlocked=Math.min(STORIES.length,S.jch);save();render();window.scrollTo({top:0,behavior:"smooth"})};
+   nb.onclick=function(){var ls=LIFE_SEEDS[S.jch];if(ls){S.inv[ls.id]=(S.inv[ls.id]||0)+1}S.jch+=1;S.jpicked=null;S.joy+=15;if(S.unlocked<STORIES.length&&S.jch>S.unlocked)S.unlocked=Math.min(STORIES.length,S.jch);save();render();if(ls)log(T[L].jSeedGrant(L==="en"?ls.en:ls.zh));window.scrollTo({top:0,behavior:"smooth"})};
    after.appendChild(nb)}
 }
 function render(){
@@ -288,6 +299,8 @@ function render(){
  document.getElementById("stWater").textContent=S.water;
  document.getElementById("stJoy").textContent=S.joy;
  document.getElementById("stBloom").textContent=S.blooms;
+ document.getElementById("stBank").textContent=S.bank;
+ document.getElementById("lblBank").textContent=t.bank;
  document.getElementById("lblDay").textContent=t.day;
  document.getElementById("lblWater").textContent=t.water;
  document.getElementById("lblJoy").textContent=t.joy;
@@ -310,6 +323,14 @@ function render(){
    var b=document.createElement("button");b.type="button";b.className="seedbtn";
    b.setAttribute("aria-pressed",S.sel===s.id?"true":"false");
    b.textContent=s.icon+" "+(L==="en"?s.en:s.zh);
+   b.onclick=function(){S.sel=s.id;save();render()};
+   pal.appendChild(b)});
+ LIFE_SEEDS.forEach(function(s){
+   var n=S.inv[s.id]||0;if(!n)return;
+   var b=document.createElement("button");b.type="button";b.className="seedbtn";
+   b.setAttribute("aria-pressed",S.sel===s.id?"true":"false");
+   b.style.borderColor="#7fc97f";
+   b.textContent=s.icon+" "+(L==="en"?s.en:s.zh)+" ×"+n;
    b.onclick=function(){S.sel=s.id;save();render()};
    pal.appendChild(b)});
  var g=document.getElementById("garden");g.innerHTML="";
@@ -342,7 +363,8 @@ function plotTap(i){
  if(p&&p.type==="tangle"){S.plots[i]=null;S.water+=1;log(t.logUntangle);save();render();return}
  if(!p){
    if(!S.sel){log(t.logNoSeed);return}
-   var s=seedById(S.sel);S.plots[i]={type:"plant",seed:S.sel,growth:0};
+   var s=seedById(S.sel);if(S.inv[S.sel]){S.inv[S.sel]-=1;if(!S.inv[S.sel])S.sel=null}
+   S.plots[i]={type:"plant",seed:s.id,growth:0};
    log(t.logPlanted(L==="en"?s.en:s.zh));save();render();return}
  if(p.type==="plant"){
    var s2=seedById(p.seed);var name=L==="en"?s2.en:s2.zh;
@@ -351,8 +373,9 @@ function plotTap(i){
      if(S.unlocked<STORIES.length)S.unlocked+=1;
      log(t.logGather(name,L==="en"?s2.lessonEn:s2.lessonZh)+(S.unlocked>=STORIES.length?" "+t.logAllStories:""));
      save();render();return}
-   if(S.water<=0){log(t.logNoWater);return}
-   S.water-=1;p.growth+=1;
+   if(S.water<=0&&S.bank<=0){log(t.logNoWater);return}
+   if(S.water>0)S.water-=1;else S.bank-=1;
+   p.growth+=1;
    log(p.growth>=3?t.logBloom(name):t.logWatered(name,p.growth));
    save();render();return}
 }
