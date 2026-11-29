@@ -139,7 +139,7 @@ button{font:inherit;cursor:pointer}
 <div class="seedcard"><p><b id="seed1t"></b><br><span id="seed1"></span></p></div>
 <div class="seedcard"><p><b id="seed2t"></b><br><span id="seed2"></span></p></div>
 </main>
-<footer><span>Dawn Buddha · Dawn Studio · Built in the open by one human + AI</span><a href="https://dawnstudio.app/">dawnstudio.app</a></footer>
+<footer><span>Dawn Buddha · Dawn Studio · Built in the open by one human + AI</span><a href="https://dawnstudio.app/">dawnstudio.app</a> · <a id="ocLink" href="https://openclassics.dawnstudio.app/">OpenClassics 經典學院</a></footer>
 
 <script>
 "use strict";
@@ -431,7 +431,7 @@ function render(){
    var h=document.createElement("h3");h.textContent=L==="en"?s2.enT:s2.zhT;d.appendChild(h);
    var pp=document.createElement("p");pp.textContent=i<S.unlocked?(L==="en"?s2.en:s2.zh):("🔒 "+t.locked);d.appendChild(pp);
    st.appendChild(d)});
- document.getElementById("langBtn").textContent=L==="en"?"繁中":"EN";
+ document.getElementById("langBtn").textContent=L==="en"?"繁中":"EN";flowLang();
  document.documentElement.lang=L==="en"?"en":"zh-Hant";
 }
 function plotTap(i){
@@ -464,8 +464,10 @@ document.getElementById("btnDay").onclick=function(){
 document.getElementById("btnBreathe").onclick=function(){
  if(S.breathed)return;S.breathed=true;S.water+=1;log(T[L].logBreathe);save();render()};
 document.getElementById("btnReset").onclick=function(){S=fresh();save();render();log(T[L].logStart)};
-document.getElementById("langBtn").onclick=function(){L=L==="en"?"zh":"en";render()};
-try{var _q=new URLSearchParams(location.search).get("life");if(_q&&COURSES.some(function(c){return c.id===_q})){S.cur=_q;save()}}catch(e){}
+document.getElementById("langBtn").onclick=function(){L=L==="en"?"zh":"en";flowLang();render()};
+try{var _sp=new URLSearchParams(location.search);var _q=_sp.get("life");if(_q&&COURSES.some(function(c){return c.id===_q})){S.cur=_q;save()}
+var _lg=_sp.get("lang")||localStorage.getItem("dawn-lang");if(_lg==="zh"||_lg==="en"){L=_lg;localStorage.setItem("dawn-lang",L)}}catch(e){}
+function flowLang(){try{localStorage.setItem("dawn-lang",L);var oc=document.getElementById("ocLink");if(oc)oc.href="https://openclassics.dawnstudio.app/?lang="+L}catch(e){}}
 render();log(T[L].logStart);
 </script>
 </body></html>
