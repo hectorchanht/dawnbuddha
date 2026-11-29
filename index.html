@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 <h2 id="livesTitle"></h2>
 <p class="small" id="livesHint"></p>
 <div class="lives" id="lives"></div>
-<section class="journey" aria-label="The Journey — a life, lived in first person">
+<section class="journey" id="journeyCard" aria-label="The Journey — a life, lived in first person">
   <span class="who" id="jWho"></span>
   <div class="jdots" id="jDots"></div>
   <h2 id="jTitle" style="margin:6px 0 10px;color:#f2f0ea"></h2>
@@ -307,6 +307,7 @@ var BUDDHA_EXTRA=[
 CHAPTERS.push.apply(CHAPTERS,BUDDHA_EXTRA);
 CHAPTERS.forEach(function(c,i){if(!c.seed)c.seed=LIFE_SEEDS[i]});
 var COURSES=[{id:"buddha",enFig:"Siddhartha — the Buddha",zhFig:"悉達多 — 佛陀",enEra:"c. 563–483 BCE · the first life",zhEra:"約公元前563–483 · 第一個生命",trad:"buddha",chapters:CHAPTERS}].concat(window.EXTRA_COURSES||[]);
+function scrollToCard(){var el=document.getElementById("journeyCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function curCourse(){for(var i=0;i<COURSES.length;i++)if(COURSES[i].id===S.cur)return COURSES[i];return COURSES[0]}
 function curProg(){if(!S.prog)S.prog={};var id=S.cur||"buddha";if(!S.prog[id]){S.prog[id]={ch:(id==="buddha"&&typeof S.jch==="number")?S.jch:0,picked:(id==="buddha"&&("jpicked" in S))?S.jpicked:null}}return S.prog[id]}
 function renderLives(){
@@ -319,7 +320,7 @@ function renderLives(){
    var h=document.createElement("b");h.textContent=L==="en"?c.enFig:c.zhFig;d.appendChild(h);
    var e=document.createElement("span");e.className="lera";e.textContent=L==="en"?c.enEra:c.zhEra;d.appendChild(e);
    var pr=document.createElement("span");pr.className="lprog";pr.textContent=(P.ch>=c.chapters.length?t.lDone:t.lProg(P.ch,c.chapters.length));d.appendChild(pr);
-   d.onclick=function(){S.cur=c.id;save();render();window.scrollTo({top:0,behavior:"smooth"})};
+   d.onclick=function(){S.cur=c.id;save();render();scrollToCard()};
    box.appendChild(d)});
  (window.COMING_LIVES||[]).forEach(function(c){
    var d=document.createElement("div");d.className="life locked";
@@ -351,7 +352,7 @@ function renderJourney(){
    prompt.textContent=L==="en"?ch.enP:ch.zhP;
    (L==="en"?ch.enO:ch.zhO).forEach(function(o,i){
      var b=document.createElement("button");b.type="button";b.className="jchoice";b.textContent=o;
-     b.onclick=function(){P.picked=i;S.bank+=1;save();render();log(T[L].jAnswerFeed)};
+     b.onclick=function(){P.picked=i;S.bank+=1;save();render();log(T[L].jAnswerFeed);scrollToCard()};
      choices.appendChild(b)});
  }else{
    prompt.textContent="";
@@ -360,7 +361,7 @@ function renderJourney(){
    var tp=document.createElement("p");tp.className="jteach";tp.textContent=(L==="en"?ch.enTeach:ch.zhTeach);box.appendChild(tp);
    after.appendChild(box);
    var nb=document.createElement("button");nb.type="button";nb.className="jnext";nb.textContent=t.nextChapter;
-   nb.onclick=function(){var ls=ch.seed;if(ls){S.inv[ls.id]=(S.inv[ls.id]||0)+1}P.ch+=1;P.picked=null;S.joy+=15;if(S.unlocked<STORIES.length)P.unlocked=Math.min(STORIES.length,Math.max(S.unlocked,(S.prog.buddha?S.prog.buddha.ch:0)));save();render();if(ls)log(T[L].jSeedGrant(L==="en"?ls.en:ls.zh));window.scrollTo({top:0,behavior:"smooth"})};
+   nb.onclick=function(){var ls=ch.seed;if(ls){S.inv[ls.id]=(S.inv[ls.id]||0)+1}P.ch+=1;P.picked=null;S.joy+=15;if(S.unlocked<STORIES.length)P.unlocked=Math.min(STORIES.length,Math.max(S.unlocked,(S.prog.buddha?S.prog.buddha.ch:0)));save();render();if(ls)log(T[L].jSeedGrant(L==="en"?ls.en:ls.zh));scrollToCard()};
    after.appendChild(nb)}
 }
 function render(){
