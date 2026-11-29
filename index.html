@@ -465,6 +465,7 @@ document.getElementById("btnBreathe").onclick=function(){
  if(S.breathed)return;S.breathed=true;S.water+=1;log(T[L].logBreathe);save();render()};
 document.getElementById("btnReset").onclick=function(){S=fresh();save();render();log(T[L].logStart)};
 document.getElementById("langBtn").onclick=function(){L=L==="en"?"zh":"en";render()};
+try{var _q=new URLSearchParams(location.search).get("life");if(_q&&COURSES.some(function(c){return c.id===_q})){S.cur=_q;save()}}catch(e){}
 render();log(T[L].logStart);
 </script>
 </body></html>
