@@ -226,4 +226,5 @@ chronological places and adding the missing episodes around them.
 - 2026-11-29 · jesus 耶穌 (Queue D #1) — deepened 3→9 to the Depth Standard, in-chat by MM.
 - 2026-11-29 · laozi 老子 (Queue D #2) — deepened 3→8, in-chat by MM.
 - 2026-11-29 · huineng 慧能 (Queue D #3) — deepened 3→9, in-chat by MM (Hector: 「開始做定先」— pre-running the queue).
-- 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
+- 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM.
+- 2026-11-29 · moses 摩西 (Queue D #5) — deepened 3→9 (deduped against the compressed originals), in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
