@@ -79,6 +79,87 @@ same run (project `openclassics`, repo `hectorchanht/openclassics`).
       the happy fish: Laozi's wild heir, laughing at every solemn thing
 - [ ] thichnhathanh 一行禪師 (Thich Nhat Hanh) — war, exile, breathing as peace
 
+### Queue A2 — Discovered roster (MM's research additions, 2026-11-29)
+
+Hector's instruction: 發掘更加多人物，加落去. Researched additions, same
+Depth Standard when their turn comes. Grouped by tradition:
+
+Buddhist world:
+- [ ] ashoka 阿育王 (Ashoka) — the emperor who conquered, saw the corpses,
+      and spent the rest of his reign carving remorse into stone pillars
+- [ ] sengcan 僧璨 (Sengcan, 3rd Patriarch) — the leper who asked for his
+      sins to be confessed away, and wrote the Xinxin Ming 信心銘
+- [ ] ryokan 良寬 (Ryokan) — the fool-monk who played with children and
+      left his begging bowl to the thief who stole it
+- [ ] kukai 空海 (Kukai) — the monk who carried esoteric Buddhism over the
+      sea to Japan and invented a syllabary on the way
+- [ ] ajahnchah 阿姜查 (Ajahn Chah) — the forest teacher whose talks were
+      as plain as rice and as hard as granite
+
+Christian world:
+- [ ] augustine 奧古斯丁 (Augustine) — the wild youth, the garden voice
+      ("take up and read"), the bishop who wrote his own indictment
+(Francis of Assisi is already in Queue A.)
+- [ ] eckhart 艾克哈特 (Meister Eckhart) — the Dominican whose sermons on
+      letting go were condemned, and survived anyway
+- [ ] bonhoeffer 潘霍華 (Dietrich Bonhoeffer) — the pastor who chose the
+      resistance, and wrote letters from prison that out-argued despair
+- [ ] motherteresa 德蘭修女 (Mother Teresa) — decades of inner darkness
+      inside a life of outer mercy; the dark night as the teaching
+
+Islamic / Sufi world:
+- [ ] muhammad 穆罕默德 (Muhammad) — FRAMING LAW: never impersonated; the
+      course is walked as a companion beside him (the cave, the Year of
+      Sorrow, the farewell sermon) — his life through the eyes of those
+      who loved him, teachings in their words
+- [ ] rabia 拉比亞 (Rabia al-Adawiyya) — the freed slave of Basra who
+      carried a torch and a bucket: to burn paradise and douse hell, so
+      God would be loved for God alone
+- [ ] ghazali 安薩里 (Al-Ghazali) — the professor who walked out of the
+      most prestigious chair in Baghdad mid-career, because the words had
+      stopped tasting true
+
+Hindu world:
+- [ ] shankara 商羯羅 (Shankara) — the boy-philosopher who walked India
+      debating, and died at 32 having reorganised a civilisation's thought
+- [ ] kabir 卡比爾 (Kabir) — the weaver of Banaras claimed by two religions
+      and owned by neither; at his death, flowers under the shroud
+- [ ] ramana 拉瑪那 (Ramana Maharshi) — the schoolboy who lay down, played
+      dead at sixteen, and never left the mountain again
+- [ ] gandhi 甘地 (Gandhi) — the lawyer who turned nonviolence from a
+      private virtue into a public engine; fasting as argument
+
+Jewish world:
+- [ ] abraham 阿伯拉罕 (Abraham) — the first leaving: a voice, a road, a
+      promise, and the mountain with the knife (told with its interpreters)
+- [ ] hillel 希勒爾 (Hillel) — the student so poor he studied on a roof in
+      the snow; "what is hateful to you, do not do to another — the rest
+      is commentary; go and learn"
+
+Greek & Roman world:
+- [ ] heraclitus 赫拉克利特 (Heraclitus) — the weeping philosopher of the
+      river: you cannot step into the same one twice
+- [ ] diogenes 第歐根尼 (Diogenes) — the man in the jar with the lantern,
+      who told Alexander the Great to stop blocking the sun
+- [ ] epictetus 愛比克泰德 (Epictetus) — the slave whose owner broke his
+      leg, and who taught emperors what freedom is
+- [ ] marcus 馬可・奧理略 (Marcus Aurelius) — the emperor writing
+      Meditations to himself in a war tent, at the edge of the world
+
+Chinese world beyond the first shelf:
+- [ ] mengzi 孟子 (Mencius) — the mother who moved three times; the
+      philosopher who told kings their people mattered more
+- [ ] mozi 墨子 (Mozi) — the engineer of universal love who ran a corps
+      of disciple-firefighters against war itself
+- [ ] zhuxi 朱熹 (Zhu Xi) — the systematiser who rebuilt Confucianism
+      under Buddhism's shadow, commentary by commentary
+
+Modern witnesses:
+- [ ] tagore 泰戈爾 (Tagore) — the poet who returned a knighthood and
+      built a school under the trees at Santiniketan
+- [ ] weil 薇伊 (Simone Weil) — the philosopher who took factory work to
+      learn affliction from inside, and called attention the rarest prayer
+
 ## Queue B — Classics & teachings chapters (append to the named course)
 
 - [ ] buddha + Lotus Sutra 法華經 — the burning house & the one vehicle
@@ -91,6 +172,16 @@ same run (project `openclassics`, repo `hectorchanht/openclassics`).
       chapter (pairs with Buddha ch.9)
 - [ ] huineng + Platform Sutra ch. on meditation & wisdom 壇經・定慧 —
       "samadhi and prajna are one, like lamp and light"
+- [ ] buddha + Dhammapada 法句經 — the verses chapter: "mind precedes all"
+      as a walk through the twin verses
+- [ ] zhuangzi-course + Zhuangzi ch.1 逍遙遊 — the great Peng bird and the
+      little quail who laughs at it (adds when Zhuangzi's life ships)
+- [ ] marcus-course + Meditations 沉思錄 — the war-tent notebook: read as
+      the emperor's private garden log (adds when Marcus's life ships)
+- [ ] augustine-course + Confessions 懺悔錄 — the stolen pears: the
+      smallest theft examined like a universe (adds when Augustine ships)
+- [ ] laozi + Tao Te Ching, the water chapters 道德經・水之章 — ch.8/43/66/78
+      read at the river they describe
 
 ## Queue C — Places (pilgrimage chapters, append to the named course)
 
@@ -99,6 +190,12 @@ same run (project `openclassics`, repo `hectorchanht/openclassics`).
 - [ ] moses + Mount Sinai 西奈山 — the mountain, the law, the long way down
 - [ ] jesus + Jerusalem 耶路撒冷 — the city, entered on a donkey
 - [ ] bodhidharma + Shaolin today 少林 — the wall, 1,500 years later
+- [ ] francis-course + Assisi 阿西西 — the town of the man who called the
+      sun his brother (adds when Francis's life ships)
+- [ ] buddha + Sarnath deep 鹿野苑深行 — the first five listeners and the
+      exact ground of the first turning
+- [ ] epictetus-course + Nicopolis 尼科波利斯 — the freedman's school at
+      the empire's edge (adds when Epictetus ships)
 
 ## Queue D — Deepening (work BEFORE new Queue A lives; one course per run)
 
@@ -108,9 +205,8 @@ chronological places and adding the missing episodes around them.
 
 - [x] jesus 耶穌 — DONE 2026-11-29 (3→9: birth/hidden years, calling &
       the wide table, parables of the lost, temple tables, cross, morning)
-- [ ] laozi 老子 (3→~8) — add: the archives years in depth, Zhou's decay,
-      meetings with the young Confucius (legend, labelled), the westward
-      road episodes, old age & the vanishing, the book's afterlife
+- [x] laozi 老子 — DONE 2026-11-29 (3→8: plum-tree legend, archives years,
+      Confucius meeting, gatekeeper follows, deified/buried/dug-up afterlife)
 - [ ] huineng 慧能 (3→~9) — add: childhood & the father's death, the road
       to Huangmei, pounding rice & the broken ankle (legend), the flight
       south with the robe, 15 hidden years among hunters, the ordination
@@ -134,3 +230,4 @@ chronological places and adding the missing episodes around them.
 
 - 2026-11-29 · laozi 老子 (Queue A #1) — proof-of-pipeline run by MM in-chat.
 - 2026-11-29 · jesus 耶穌 (Queue D #1) — deepened 3→9 to the Depth Standard, in-chat by MM.
+- 2026-11-29 · laozi 老子 (Queue D #2) — deepened 3→8, in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
