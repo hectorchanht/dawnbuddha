@@ -5,6 +5,15 @@ OpenSchool way — MM owns this queue and works it without being asked, one item
 per weekly run of the `dawnbuddha-auto-expand` cron. The flywheel: a life
 influences a life, forever. 用生命影響生命.
 
+This queue feeds **OpenClassics** (https://openclassics.dawnstudio.app/), the
+product Hector named for this library on 2026-11-29. Its path doctrine:
+**先活一生，再讀其經** — users first live a saint's life (Queue A), feel it
+（感悟）, and only then learn their classics (Queue B); places (Queue C)
+deepen both. When a Queue A life ships, also add its card to the OpenClassics
+Lives shelf and its classic to the Classics shelf in
+`~/workspace/build-openclassics/index.html` and redeploy that site in the
+same run (project `openclassics`, repo `hectorchanht/openclassics`).
+
 ## The rules every expansion run obeys
 
 1. **One item per run.** Finish it fully (author → gate → deploy → push →
