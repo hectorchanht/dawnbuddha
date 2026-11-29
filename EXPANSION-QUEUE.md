@@ -208,10 +208,7 @@ chronological places and adding the missing episodes around them.
 - [x] laozi 老子 — DONE 2026-11-29 (3→8: plum-tree legend, archives years,
       Confucius meeting, gatekeeper follows, deified/buried/dug-up afterlife)
 - [x] huineng 慧能 — DONE 2026-11-29 (3→9: childhood & father's death, threshing yard, midnight robe & the chase, 15 years among hunters, Caoxi 37 years, death & the body at Nanhua)
-- [ ] xuanzang 玄奘 (3→~9) — add: the child monk & his brother, the vow,
-      Gaochang king's oath, India episodes (the shadow cave, debates,
-      Nalanda years in full), the Indus shipwreck of scriptures, the
-      translation bureau, death mid-dictionary
+- [x] xuanzang 玄奘 — DONE 2026-11-29 (3→10: child monk & the vow, refused petition, Gaochang oath, shadow cave, great debate, Indus toll, death mid-translation)
 - [ ] moses 摩西 (3→~9) — add: the basket & the princess, exile in Midian
       & Jethro, the plagues as confrontation, Sinai & the shattered first
       tablets, the people's rebellions & his intercessions, his own
@@ -228,4 +225,5 @@ chronological places and adding the missing episodes around them.
 - 2026-11-29 · laozi 老子 (Queue A #1) — proof-of-pipeline run by MM in-chat.
 - 2026-11-29 · jesus 耶穌 (Queue D #1) — deepened 3→9 to the Depth Standard, in-chat by MM.
 - 2026-11-29 · laozi 老子 (Queue D #2) — deepened 3→8, in-chat by MM.
-- 2026-11-29 · huineng 慧能 (Queue D #3) — deepened 3→9, in-chat by MM (Hector: 「開始做定先」— pre-running the queue). Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
+- 2026-11-29 · huineng 慧能 (Queue D #3) — deepened 3→9, in-chat by MM (Hector: 「開始做定先」— pre-running the queue).
+- 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
