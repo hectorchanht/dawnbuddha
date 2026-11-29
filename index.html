@@ -60,6 +60,20 @@ button{font:inherit;cursor:pointer}
 .story.locked{opacity:.45}
 .story h3{margin:0 0 6px;font-size:16px;color:#e8b34b;overflow-wrap:anywhere}
 .story p{margin:0;font-size:14px}
+.journey{margin-top:28px;border:1px solid #e8b34b;border-radius:20px;padding:18px;background:#12100c;max-width:680px}
+.journey .who{display:inline-block;background:#e8b34b;color:#17130a;font-weight:700;border-radius:999px;padding:4px 12px;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.jdots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.jdot{width:26px;height:26px;border-radius:50%;border:1px solid #34343e;background:#1a1a22;color:#9a97a3;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.jdot.done{background:#3d5a3a;color:#eaffea;border-color:#3d5a3a}
+.jdot.now{border-color:#e8b34b;color:#ffd97a}
+.jscene{font-size:17px;line-height:1.75;white-space:pre-line}
+.jprompt{font-weight:700;margin:16px 0 8px}
+.jchoices{display:grid;gap:8px}
+.jchoice{min-width:0;text-align:left;background:#1a1a22;color:#f2f0ea;border:1px solid #34343e;border-radius:12px;padding:12px 14px;font-size:16px;overflow-wrap:anywhere}
+.jchoice:active{border-color:#e8b34b}
+.jreflect{margin-top:14px;background:#14201a;border:1px solid #3d5a3a;border-radius:12px;padding:12px 14px}
+.jteach{margin-top:10px;color:#ffd97a;font-size:15px}
+.jnext{margin-top:14px;width:100%;border-radius:12px;padding:13px;border:1px solid #e8b34b;background:#e8b34b;color:#17130a;font-weight:700;font-size:16px}
 .small{font-size:13px;color:#9a97a3}
 .reset{background:none;border:none;color:#9a97a3;text-decoration:underline;font-size:13px;padding:4px}
 </style></head>
@@ -71,6 +85,18 @@ button{font:inherit;cursor:pointer}
 <p class="sub" id="sub"></p>
 <div class="status" id="statusLine"></div>
 
+<section class="journey" aria-label="The Journey — the Buddha's life, first person">
+  <span class="who" id="jWho"></span>
+  <div class="jdots" id="jDots"></div>
+  <h2 id="jTitle" style="margin:6px 0 10px;color:#f2f0ea"></h2>
+  <p class="jscene" id="jScene"></p>
+  <p class="jprompt" id="jPrompt"></p>
+  <div class="jchoices" id="jChoices"></div>
+  <div id="jAfter"></div>
+</section>
+
+<h2 id="gardenTitle"></h2>
+<p class="small" id="gardenHint"></p>
 <section class="game" aria-label="Planting Game">
   <div class="move"><div class="dot"></div><p><b id="moveTitle"></b><br><span id="moveText"></span></p></div>
   <div class="stats">
@@ -122,15 +148,89 @@ var STORIES=[
  {enT:"5 · The First Teaching",zhT:"5 · 初轉法輪",en:"His first teaching was the Four Noble Truths: suffering exists, it has causes, it can cease, and there is a path. You have just walked that path in miniature: you noticed, you planted, you tended, it bloomed.",zh:"佢第一次講法就係四聖諦：苦存在、苦有因、苦可滅、有路可走。你啱啱行咗呢條路嘅縮影：你留意、你種、你照顧、佢開花。"},
  {enT:"6 · For Everyone",zhT:"6 · 為咗所有人",en:"For forty-five years he taught anyone who came — kings and outcasts alike. The garden was never his. It was always for everyone. Just like this one.",zh:"四十五年，佢教任何嚟到嘅人 — 國王同被遺棄者都一樣。個花園從來唔係佢嘅，一直都係所有人嘅。就好似呢個一樣。"}
 ];
+var CHAPTERS=[
+{enT:"Chapter 1 · Born in Lumbini",zhT:"第一章 · 藍毗尼誕生",
+ en:"I open my eyes under a sal tree in Lumbini. My mother Maya holds a branch above me, and the world is all light, birdsong, and hands that welcome me.\nThey say I took seven steps, and lotuses bloomed where my feet touched the earth. I do not remember the lotuses. I remember this: every beginning is small, warm, and entirely possible.",
+ zh:"我在藍毗尼一棵娑羅樹下張開眼睛。母親摩耶扶住樹枝，世界滿是光、鳥聲，同迎接我嘅手。\n人話我行咗七步，腳下開出蓮花。蓮花我唔記得喇。我記得嘅係：每個開始都細小、溫暖，而且完全可能。",
+ enP:"A voice in me whispers the first words I will ever mean:",zhP:"我心入面有把聲，講出我第一句真心說話：",
+ enO:["“Above heaven, below heaven — I will find out why beings suffer.”","“This garden is beautiful. That is enough.”","“Someone tell me what I am supposed to be.”"],
+ zhO:["「天上天下 — 我要搵出眾生點解受苦。」","「呢個花園好靚。咁就夠喇。」","「有冇人話我知，我應該做一個點樣嘅人？」"],
+ enR:["That is the vow waking up. I do not know yet what it will cost. I only know the question has been planted — and a planted question, tended honestly, becomes a life.","Beauty is real, and it is not enough. Even here, in this perfect garden, something in me keeps asking about the world outside the flowers.","No one can tell me. That is not cruelty; it is the shape of a life. I will have to walk it and find out — step by step, sight by sight."],
+ zhR:["嗰個係誓願醒緊。我仲唔知佢要付幾多代價，只知個問題已經種低 — 一個老實照顧嘅問題，會長成一生。","美係真嘅，但唔夠。就算喺呢個完美花園，我心入面仍然不停問：花牆外面嘅世界呢？","冇人答到我。呢個唔係殘忍，係一生嘅形狀。我要自己行出去搵 — 一步一步，一景一景。"],
+ enTeach:"Teaching hidden here: a life begins with a question, not an answer.",zhTeach:"藏喺呢度嘅教法：一生由一個問題開始，唔係由一個答案。"},
+{enT:"Chapter 2 · The Palace of Pleasures",zhT:"第二章 · 宮中少年",
+ en:"I grow up inside walls built of love and fear. My father, King Suddhodana, heard a prophecy — that I would become either a great king or a great awakened one — and he chose for me: no suffering shall ever reach my eyes.\nSo my palace has music in every season, soft words in every room, and gates that never open outward. I am happy. I am also, somehow, hungry.",
+ zh:"我喺愛同恐懼起成嘅牆入面長大。父王淨飯王聽過預言 — 我會成為偉大嘅王，或者偉大嘅覺者 — 佢替我揀咗：唔俾任何苦入我眼。\n於是宮殿四季有音樂，處處有軟語，大門永遠唔向外開。我好快樂。同時，不知點解，我好餓。",
+ enP:"One evening, alone at the window, I catch myself thinking:",zhP:"一晚，我獨自企喺窗邊，發現自己喺度諗：",
+ enO:["“If this is everything, why does it feel like a room?”","“More music. Louder. That will fix it.”","“My father knows best. Stop asking.”"],
+ zhO:["「如果呢啲就係一切，點解感覺似一間房？」","「再多啲音樂，大聲啲。咁就冇事。」","「父王最清楚。唔好再問。」"],
+ enR:["A room — however golden — is still a room. Tonight I decide: I will ride out beyond the gates and see the city with my own eyes.","For a while the music works. It always works for a while. But a question drowned out is not a question answered — it waits, patiently, like water under ice.","I try. For years, I try. But obedience cannot answer a question that was born in my own chest. The gates are starting to look less like protection, and more like a question themselves."],
+ zhR:["一間房 — 幾金都好 — 都仲係一間房。今晚我決定：我要騎馬出宮，用自己對眼睇呢座城。","音樂有一陣子係有用嘅。佢永遠都係有一陣子有用。但俾聲浪冚住嘅問題唔係答咗嘅問題 — 佢會等，好有耐性，好似冰底嘅水。","我試過。試咗好多年。但順從答唔到一個喺自己心口出世嘅問題。宮門開始唔似保護，似一個問題本身。"],
+ enTeach:"Teaching hidden here: pleasure can fill a day; it cannot fill a life that is asking.",zhTeach:"藏喺呢度嘅教法：享樂填得滿一日，填唔滿一個發問緊嘅一生。"},
+{enT:"Chapter 3 · The Four Sights",zhT:"第三章 · 四門出遊",
+ en:"I ride out — and the city shows me what the palace hid.\nAt the first gate: an old man, bent like a question mark. At the second: a man shaking with sickness. At the third: a body carried to the fire, and a family weeping. Everything I will become, if I live long enough, is walking past me.\nThen, at the fourth gate: a wanderer in an orange robe. Poor, possessionless — and his face is the calmest thing I have ever seen.",
+ zh:"我騎馬出宮 — 城市將宮殿收埋嘅嘢攞晒出嚟俾我睇。\n第一道門：一個老人，彎得好似個問號。第二道門：一個病到震嘅人。第三道門：一副俾人抬去火葬嘅身體，同喊緊嘅家人。如果我活得夠耐，我將會成為嘅一切，啱啱喺我面前行過。\n然後，第四道門：一個著橙袍嘅出家人。貧窮，一無所有 — 而佢塊面，係我見過最安然嘅嘢。",
+ enP:"My charioteer waits. My whole life is standing at a crossroads. I say:",zhP:"車夫喺度等。我成個人生企喺十字路口。我講：",
+ enO:["“Old age, sickness and death come for everyone. Then nothing I was given can protect me — I must understand this.”","“Take me home. Quickly. And never speak of this.”","“The wanderer. That calm — it exists inside the same world as the suffering. How?”"],
+ zhO:["「老、病、死會嚟搵每一個人。咁我擁有嘅一切都保護唔到我 — 我必須搞清楚呢件事。」","「車我返去。快。永遠唔好再提呢件事。」","「嗰個出家人。嗰份安然 — 佢存在喺同一個有苦嘅世界入面。點做到？」"],
+ enR:["Yes. The sights are not bad news; they are the first true news I have ever received. A protected life was the illusion. This — this is the ground I can stand on.","I go home. I sit among the musicians and I hear nothing. You cannot un-see a true thing. The palace is the same tonight, but I am not, and I never will be again.","Both questions are the same question. The wanderer's calm is not escape from the world — it is a different way of standing in it. I will leave everything to learn how he stands."],
+ zhR:["係。呢四景唔係壞消息，係我收過嘅第一份真消息。受保護嘅人生先係幻象。呢個 — 呢個先係我企得穩嘅地。","我返咗屋企。坐喺樂師中間，我乜都聽唔入耳。真嘅嘢，一睇見就冇得當冇睇過。今晚宮殿冇變，但我變咗，永遠返唔到轉頭。","兩個問題其實係同一個。出家人嘅安然唔係逃離世界，係另一種企喺世界入面嘅方法。我要放低一切，去學佢點企。"],
+ enTeach:"Teaching hidden here: the Four Noble Truths begin with looking — suffering exists, and it can be faced.",zhTeach:"藏喺呢度嘅教法：四聖諦由「望」開始 — 苦存在，而佢可以被面對。"},
+{enT:"Chapter 4 · The Great Leaving",zhT:"第四章 · 夜半出家",
+ en:"Tonight. The palace sleeps. In one room, my wife Yasodhara and our newborn son Rahula, breathing softly in the lamplight.\nMy horse Kanthaka stamps once, quietly, as if he understands. The gates — the gates that never opened outward — stand open. Beyond them: no throne, no plan, only the question, walking.",
+ zh:"就今晚。宮殿瞓晒。一間房入面，妻子耶輸陀羅同初生嘅仔羅睺羅，喺燈光下輕輕呼吸。\n我匹馬犍陟輕輕踏咗一下，好似佢明咁。宮門 — 從來唔向外開嗰道門 — 開咗。門外：冇王座，冇計劃，只有個問題，喺度行。",
+ enP:"At my family's door, I stop. My hand rises toward the curtain. I choose:",zhP:"喺家人房門口，我停低。隻手升向門簾。我揀：",
+ enO:["Go in, hold them once more, and risk never leaving.","Turn, and go — carrying them in my heart instead of my arms.","Wake my father and ask his blessing."],
+ zhO:["入去，再抱佢哋一次 — 賭上永遠走唔到嘅風險。","轉身，走 — 將佢哋放喺心入面，唔係臂彎入面。","叫醒父王，求佢祝福。"],
+ enR:["I stand a long time. Love that holds on becomes a chain for everyone it holds. I whisper a promise instead: if I find the way out of suffering, I will come back and carry them across too. Then I go.","I go. Not because my heart is cold — because it is burning. Everything I love will age, sicken and die, and I refuse to accept that nothing can be done. The road takes me. The question walks.","His blessing would be a no wrapped in love — I have heard it all my life. Some doors you must walk through before anyone can understand why. Forgive me, father. I ride into the dark, and cut my hair at dawn."],
+ zhR:["我企咗好耐。抓緊嘅愛，會變成綁住所有人嘅鎖鏈。我改為輕聲許諾：如果我搵到離苦嘅路，我會返嚟，渡埋佢哋過去。然後，我走。","我走。唔係因為心冷 — 係因為心喺度燒。我愛嘅一切都會老、病、死，我拒絕接受「冇嘢做到」。條路接住我，個問題繼續行。","佢嘅祝福會係一個包住愛嘅「唔好」— 我聽咗一世。有些門，你要行過去之後，人先會明點解。原諒我，父王。我騎入黑夜，天光嗰陣剃髮。"],
+ enTeach:"Teaching hidden here: renunciation is not running away from love. It is love, refusing to look away.",zhTeach:"藏喺呢度嘅教法：出家唔係逃避愛。係愛，拒絕唔望。"},
+{enT:"Chapter 5 · The Hard Years and the Middle Way",zhT:"第五章 · 苦行與中道",
+ en:"Six years I starve the question out of myself. I eat a grain of rice a day. My spine becomes a string of beads; monks say no one has ever striven like this.\nAnd the answer does not come. My body is dying, and my mind — my instrument — is dying with it. Then a girl from the village, Sujata, holds out a bowl of warm milk-rice, mistaking me for a tree spirit.",
+ zh:"六年，我想將個問題餓出嚟。我每日食一粒米。脊骨變成一串珠，僧人話從冇人咁精進過。\n而答案冇嚟。我個身就嚟死，我個心 — 我嘅工具 — 同佢一齊死緊。然後村女蘇遮妲捧住一碗暖乳糜過嚟，誤會我係樹神。",
+ enP:"The bowl is in front of me. Six years of pride are in my throat. I:",zhP:"碗糜喺我面前。六年嘅傲氣喺我喉嚨。我：",
+ enO:["Accept the bowl. Eat. The middle way begins with admitting I was wrong.","Refuse it. One more day of hunger might be the day it breaks.","Eat half — a compromise no one can judge."],
+ zhO:["接受碗糜。食。中道由承認自己錯咗開始。","拒絕。再餓一日，可能就係衝破嗰日。","食一半 — 一個冇人判到嘅妥協。"],
+ enR:["The milk-rice is warm and ordinary and it saves my life. A lute string too tight snaps; too loose, it makes no sound. I have been a snapped string calling itself holy. From today: the middle way.","I refuse — and faint before sunset, face in the dust, and the village children think I am dead. Even my refusal teaches me: the body is not the enemy. When I wake, I ask for the bowl. Some lessons only enter through collapse.","Half a bowl, and clarity returns like dawn — enough to show me the truth whole: it was never about the amount. It is about stopping the war with myself. I eat the rest, in gratitude, without shame."],
+ zhR:["乳糜暖、平凡，救咗我條命。琴弦太緊會斷，太鬆冇聲。我一直係一條斷咗嘅弦，自稱神聖。由今日起：中道。","我拒絕 — 日落之前暈低，面貼塵土，村童以為我死咗。連我嘅拒絕都教咗我：身體唔係敵人。醒返嗰陣，我開口攞碗糜。有些課，要跌低先入到。","半碗落肚，清明好似天光咁返嚟 — 夠我睇清成個真相：從來唔關份量事，係要停咗同自己打仗。我帶住感恩，冇羞恥咁，食埋其餘嗰半。"],
+ enTeach:"Teaching hidden here: the Middle Way — between indulgence and punishment lies the path that actually works.",zhTeach:"藏喺呢度嘅教法：中道 — 縱慾同自罰之間，有一條真係行得通嘅路。"},
+{enT:"Chapter 6 · The Night Under the Bodhi Tree",zhT:"第六章 · 菩提樹下嗰夜",
+ en:"I sit down under a great tree at Bodh Gaya, on a seat of grass, and I make the simplest vow of my life: I will not rise from this seat until I understand.\nThen the mind shows me everything it has. Armies of craving: everything I ever wanted, wearing beautiful faces. Armies of fear: everything I ever dreaded. And doubt, whispering: who do you think you are?",
+ zh:"我喺菩提伽耶一棵大樹下，坐喺草座上，立咗一生最簡單嘅誓：唔搞清楚，我唔起身。\n然後個心將佢有嘅一切攞晒出嚟。貪慾大軍：我想要過嘅一切，戴住美麗嘅面。恐懼大軍：我驚過嘅一切。仲有懷疑，細細聲問：你以為你係邊個？",
+ enP:"Thought after thought storms the seat. My weapon is ready — but which weapon?",zhP:"念頭一個接一個衝擊草座。我嘅武器準備好 — 但用邊件？",
+ enO:["Fight them. Push every thought down, hard.","Run. This seat is too much; try again another year.","Neither. Watch them — name them — and let them pass, like weather."],
+ zhO:["打佢哋。每個念頭都用力㩒低。","走。呢個座太重，下年再試。","兩樣都唔係。望住佢哋 — 叫出佢哋個名 — 由佢哋好似天氣咁過去。"],
+ enR:["I fight for hours, and every thought I strike splits into two. Force feeds the storm. Near midnight, exhausted, I stop fighting — and discover the third option was waiting all along.","I rise — and sit back down. There is nowhere else; every road for twenty-nine years led to this seat. Running is just the storm wearing my legs. I stay. I breathe. I watch.","I watch. Craving arrives — “craving”, I note — and passes. Fear arrives, bows, and passes. I touch the earth with my fingertips: be my witness. Near dawn, when the morning star rises, the last knot loosens. I see how suffering is made — and how it ends. I am awake."],
+ zhR:["我打咗幾個鐘，每打一個念頭，佢就裂成兩個。力量餵大風暴。近半夜，力竭，我停咗打 — 發現第三個選擇一直喺度等。","我起身 — 又坐返低。冇第二度喇；廿九年每條路都通嚟呢個座。逃走只係風暴借我對腳。我留低。呼吸。望住。","我望住。貪慾嚟 —「貪慾」，我記低 — 然後過去。恐懼嚟，鞠躬，然後過去。我用指尖觸地：做我嘅證人。近天光，晨星升起，最後一個結鬆開。我睇見苦點樣造成 — 同點樣結束。我醒喇。"],
+ enTeach:"Teaching hidden here: thoughts are weather, not orders. Watched honestly, every storm passes.",zhTeach:"藏喺呢度嘅教法：念頭係天氣，唔係命令。老實望住，每場風暴都會過去。"},
+{enT:"Chapter 7 · The First Teaching",zhT:"第七章 · 初轉法輪",
+ en:"Should I even teach this? It is subtle; words are nets with wide holes. But compassion decides for me — some will understand, and “some” is everyone, one at a time.\nAt the Deer Park in Sarnath, five old companions who abandoned me are sitting under the trees. I walk toward them, and something in how I walk makes them rise.",
+ zh:"我應唔應該教呢？呢樣嘢太微妙，言語係窿好疏嘅網。但慈悲替我決定 — 會有人明嘅，而「有人」逐個逐個嚟，就係所有人。\n鹿野苑入面，五個曾經離棄我嘅舊同伴坐喺樹下。我行過去，我行路嘅樣，令佢哋企咗起身。",
+ enP:"My first words as a teacher. Everything depends on beginning simply. I begin with:",zhP:"我做老師嘅第一句話。一切在於簡單咁開始。我由呢句開始：",
+ enO:["“There is suffering. It has a cause. It can end. And there is a path.”","“I have seen the ultimate truth — sit down, this will take years.”","“First, you must believe everything I say.”"],
+ zhO:["「苦存在。苦有因。苦可滅。有路可走。」","「我見到終極真相 — 坐低，呢個要講幾年。」","「首先，你哋要信晒我講嘅嘢。」"],
+ enR:["Four sentences. The wheel starts turning. Kondanna's eyes open first — “he knows!” — and I feel the peculiar joy of a truth leaving my mouth and landing in another heart, alive.","I almost do begin with everything — and I see their faces close like doors. So I stop, breathe, and give them four sentences instead. The deepest teaching, served small enough to swallow. Kondanna understands. The wheel turns.","Belief? No. I did not cross six years of darkness to collect believers. “Test it,” I tell them, “like gold — burn it, cut it, rub it. Keep only what survives.” Kondanna tests it on the spot — and his eyes open."],
+ zhR:["四句。法輪開始轉。憍陳如對眼最先打開 —「佢知喇！」— 我感受到嗰種奇妙嘅喜悅：真相離開我把口，落喺另一個人心入面，活生生。","我差啲真係由一切講起 — 見到佢哋塊面好似門咁閂埋。我停低，呼吸，改俾四句佢哋。最深嘅教法，要細到吞得落。憍陳如明咗。法輪轉喇。","信？唔好。我行過六年黑暗，唔係為咗收集信徒。「試下佢，」我同佢哋講，「好似試金咁 — 燒佢、切佢、磨佢。留低捱得住嗰啲。」憍陳如即場試 — 對眼打開咗。"],
+ enTeach:"Teaching hidden here: the Four Noble Truths — the whole path in four sentences, offered to be tested, not believed.",zhTeach:"藏喺呢度嘅教法：四聖諦 — 成條路喺四句入面，俾你試，唔係俾你盲信。"},
+{enT:"Chapter 8 · Forty-Five Years, and the Last Night",zhT:"第八章 · 四十五年與最後一夜",
+ en:"I walk. For forty-five years I walk the dusty roads, teaching kings and outcasts, my father, my wife, my son — everyone who came, and many who only came to argue. The garden was never mine.\nNow I am eighty, lying between two sal trees at Kushinagar, and my students are weeping around me. Everything I taught is standing in their faces, asking for one last sentence.",
+ zh:"我行。四十五年，我行喺塵土路上，教國王同被遺棄者，教父王、妻子、我個仔 — 每個嚟到嘅人，同好多只係嚟拗頸嘅人。個花園從來唔係我嘅。\n而家我八十歲，瞓喺拘尸那揭羅兩棵娑羅樹之間，學生圍住我喊。我教過嘅一切企喺佢哋塊面上，要求最後一句。",
+ enP:"My last teaching. I give them:",zhP:"我最後嘅教法。我俾佢哋：",
+ enO:["“All compounded things decay. Strive on — diligently, with joy.”","“Hold on to me. Never let me go.”","“The teachings are finished. There is nothing more to practise.”"],
+ zhO:["「一切和合之物都會壞滅。繼續精進 — 用心，而且歡喜。」","「捉住我。永遠唔好放手。」","「教法完喇。冇嘢再需要練。」"],
+ enR:["I let go of the hand that is holding mine, gently, the way you set down something precious. Even this body is a compounded thing — and that is not tragedy, it is the teaching, complete at last.\nThen the garden gate opens — and it is your garden now. You have walked my life. What will you plant in yours?","Hold on? They try — everyone tries. But a teacher you must hold onto has failed. I smile and point them, one last time, not at me — at the path under their own feet.","Finished? The teachings were never a possession to finish. They are seeds. I watch my students' faces and I see gardens, everywhere, already growing. It is enough. It is more than enough."],
+ zhR:["我輕輕放開捉住我嗰隻手，好似放低一件珍貴嘅嘢。連呢個身都係和合之物 — 呢個唔係悲劇，係教法，終於完整。\n然後花園道門打開 — 而家輪到你個花園喇。你行過我嘅一生。你會喺你嘅一生種啲乜？","捉住？佢哋試過 — 人人都試。但一個要俾人捉住嘅老師，係失敗嘅老師。我笑住，最後一次指俾佢哋睇 — 唔係指我，係指佢哋自己腳下條路。","完？教法從來唔係一件可以完成嘅財產。佢哋係種子。我望住學生嘅面，見到處處都係花園，已經生長緊。夠喇。唔止夠。"],
+ enTeach:"The journey ends where yours begins: the garden below is yours. Plant well.",zhTeach:"旅程喺你嘅一生開始嗰度結束：下面個花園係你嘅。好好種。"}
+];
 var T={
- en:{h1:"Buddhism you learn by playing.",sub:"Plant a thought. Tend it. Watch it grow. The Planting Game — Dawn Buddha's first playable slice.",status:"STATUS · v0 playable 2026-11-29 — the Planting Game is live below. Buddha's-life journey is next on the roadmap.",move:"Your move",day:"Day",water:"Attention 💧",joy:"Joy",bloom:"Blooms",pick:"1 · Choose a seed of mind:",plantHint:"Choose a seed above, then tap an empty plot to plant it.",waterHint:"Tap a planted plot to water it with 1 💧. Three waterings grow a bloom.",bloomHint:"A flower is blooming! Tap it to gather it and unlock a story.",tangleHint:"A tangle appeared. Tap it gently to untangle — nothing is killed, it becomes compost (+1 💧).",dayDone:"The day is done. Press “A new day” when you are ready.",btnDay:"☀️ A new day",btnBreathe:"🌬 Breathe (free 💧)",stories:"The Buddha's life — unlocked by your blooms",storiesHint:"Gather blooms to unlock the story, one chapter at a time.",locked:"Locked — gather a bloom to open.",endgoal:"Everyone, everywhere, learning the Buddha's wisdom through play — and coming away lighter: less suffering, more joy. Dawn Buddha is OpenSchool's flagship and Dawn's first game under the law NO KILLING, ONLY JOY. Free for everyone, forever; it runs and grows forever.",roadmap:["v0 live-init — founding promise, end goal, roadmap, honest status. ✅","First playable slice: the Planting Game — sow a thought, tend it, watch it grow. Karma taught as planting, never punishment. ✅ You are playing it.","The Buddha's life as a playable journey — stories you walk through. (Story unlocks have begun above.)","The teachings woven deeper into play — Four Noble Truths, emptiness, compassion — discovered by playing.","Opens as OpenTeacher's first full subject; the canon keeps growing forever."],seedsTitle:"Two seeds it grows from",seed1t:"Emptiness is capacity — 空納萬有",seed1:"An empty plot is not nothing. It is room — room for the next seed. An empty mind is the same: keep it clear, and it can contain everything.",seed2t:"Karma is planted by mind — 業由心生",seed2:"The mind is a field; every thought is a seed with a future. This game teaches you to notice what you are planting — gently, by playing.",empty:"empty · capacity",tangled:"tangled thought",reset:"Start the garden over",logStart:"Welcome to your field. Empty plots are not nothing — they are capacity. Choose a seed to begin.",logPlanted:function(s){return "You planted "+s+". A thought is a seed with a future. Water it when you have attention to give."},logWatered:function(s,g){return s+" drinks. Growth "+g+"/3 — causes gather, quietly."},logNoWater:"No attention left today. Breathe once for +1 💧, or begin a new day.",logBloom:function(s){return s+" has bloomed! Tap it to gather the joy."},logGather:function(s,lesson){return "Gathered. +10 Joy. "+lesson},logTangle:"A tangled thought drifted in. Tangled is not bad — it is a seed you did not choose. Untangle it gently.",logUntangle:"Untangled, not destroyed. It becomes compost: +1 💧. Nothing in this garden is ever killed.",logBreathe:"Three slow breaths. The field settles. +1 💧.",logNewDay:function(d){return "Day "+d+". Attention refills to 3 💧. Everything grows at the speed of its causes."},logNoSeed:"Pick a seed first — the mind plants what it chooses.",logAllStories:"Every chapter is open. The garden is yours now — keep planting. It runs forever."},
- zh:{h1:"玩住學嘅佛法。",sub:"種一個念頭。照顧佢。睇住佢生長。「種子遊戲」— Dawn Buddha 第一個可玩切片。",status:"現況 · v0 可玩版 2026-11-29 — 種子遊戲已經喺下面玩得。佛陀一生嘅旅程係路線圖下一步。",move:"輪到你",day:"日子",water:"注意力 💧",joy:"喜悅",bloom:"開花",pick:"1 · 揀一粒心嘅種子：",plantHint:"喺上面揀一粒種子，再撳一塊空地種落去。",waterHint:"撳一棵已種嘅植物，用 1 💧 淋佢。淋三次就會開花。",bloomHint:"有花開喇！撳佢嚟收成，解鎖一個故事。",tangleHint:"出現咗一個纏結。輕輕撳佢嚟解開 — 冇嘢會俾殺死，佢會變成肥料（+1 💧）。",dayDone:"今日完喇。準備好就撳「新一日」。",btnDay:"☀️ 新一日",btnBreathe:"🌬 呼吸（免費 💧）",stories:"佛陀嘅一生 — 由你嘅花解鎖",storiesHint:"收成花朵，逐章解鎖故事。",locked:"未解鎖 — 收成一朵花嚟打開。",endgoal:"人人、處處，都可以透過遊戲學到佛陀嘅智慧 — 玩完之後心輕咗：少啲苦，多啲喜悅。Dawn Buddha 係 OpenSchool 旗艦，亦係 Dawn 喺「不殺生・只有喜悅」法之下嘅第一隻遊戲。永遠免費，永遠運行生長。",roadmap:["v0 live-init — 成立承諾、終極目標、路線圖、老實現況。✅","第一個可玩切片：種子遊戲 — 種念頭、照顧、睇住生長。業係種出嚟，唔係罰。✅ 你玩緊。","佛陀嘅一生做成可玩旅程 — 行入去嘅故事。（上面嘅故事解鎖已經開始。）","教義更深織入玩法 — 四聖諦、空性、慈悲 — 玩住發現。","成為 OpenTeacher 第一個完整學科；典籍永遠生長。"],seedsTitle:"佢由兩粒種子長出嚟",seed1t:"空納萬有 — 空，係容量",seed1:"空地唔係冇嘢，係有位 — 有位俾下一粒種子。空嘅心都一樣：保持清淨，就裝得落萬有。",seed2t:"業由心生 — 業，係心種出嚟",seed2:"心係一塊田，每個念頭都係一粒有將來嘅種子。呢隻遊戲教你留意自己種緊乜 — 溫柔咁，玩住學。",empty:"空 · 容量",tangled:"纏結嘅念頭",reset:"重新開始個花園",logStart:"歡迎嚟到你塊田。空地唔係冇嘢 — 係容量。揀一粒種子開始啦。",logPlanted:function(s){return "你種咗「"+s+"」。念頭係一粒有將來嘅種子。有注意力嗰陣淋下佢。"},logWatered:function(s,g){return "「"+s+"」飲咗水。生長 "+g+"/3 — 因緣靜靜咁聚緊。"},logNoWater:"今日冇注意力剩喇。呼吸一次 +1 💧，或者開始新一日。",logBloom:function(s){return "「"+s+"」開花喇！撳佢嚟收起喜悅。"},logGather:function(s,lesson){return "收成咗。+10 喜悅。"+lesson},logTangle:"一個纏結嘅念頭飄咗入嚟。纏結唔係衰 — 只係一粒你冇揀過嘅種子。輕輕解開佢。",logUntangle:"解開咗，唔係消滅咗。佢變成肥料：+1 💧。呢個花園永遠唔殺生。",logBreathe:"慢慢呼吸三次。塊田靜落嚟。+1 💧。",logNewDay:function(d){return "第 "+d+" 日。注意力回滿 3 💧。萬物按因緣生長。"},logNoSeed:"先揀一粒種子 — 心種乜，係心自己揀嘅。",logAllStories:"所有章節都開晒。個花園而家係你嘅 — 繼續種落去，佢會永遠行。"}
+ en:{h1:"Live the Buddha's life. Learn by living it.",sub:"You are Siddhartha. Walk his whole life in first person — palace, four sights, the leaving, the hard years, the night under the tree — and learn the teachings from inside the moments that made them. Below the journey, your own practice garden waits.",status:"STATUS · v1 2026-11-29 — the Journey (8 first-person chapters) is playable now, with the Planting Game as your practice garden.",jWho:"YOU ARE SIDDHARTHA · THE JOURNEY",gardenTitle:"Your practice garden — the Planting Game",gardenHint:"Between chapters, tend your own field: plant a thought, water it with attention, gather what blooms.",journeyDone:"You have walked the whole life. The journey is complete — you may walk it again any time; it will feel different, because you are.",nextChapter:"Walk on →",replay:"Walk the life again",move:"Your move",day:"Day",water:"Attention 💧",joy:"Joy",bloom:"Blooms",pick:"1 · Choose a seed of mind:",plantHint:"Choose a seed above, then tap an empty plot to plant it.",waterHint:"Tap a planted plot to water it with 1 💧. Three waterings grow a bloom.",bloomHint:"A flower is blooming! Tap it to gather it and unlock a story.",tangleHint:"A tangle appeared. Tap it gently to untangle — nothing is killed, it becomes compost (+1 💧).",dayDone:"The day is done. Press “A new day” when you are ready.",btnDay:"☀️ A new day",btnBreathe:"🌬 Breathe (free 💧)",stories:"The Buddha's life — unlocked by your blooms",storiesHint:"Gather blooms to unlock the story, one chapter at a time.",locked:"Locked — gather a bloom to open.",endgoal:"Everyone, everywhere, learning the Buddha's wisdom through play — and coming away lighter: less suffering, more joy. Dawn Buddha is OpenSchool's flagship and Dawn's first game under the law NO KILLING, ONLY JOY. Free for everyone, forever; it runs and grows forever.",roadmap:["v0 live-init — founding promise, end goal, roadmap, honest status. ✅","First playable slice: the Planting Game — sow a thought, tend it, watch it grow. Karma taught as planting, never punishment. ✅ You are playing it.","The Buddha's life as a playable journey — you ARE Siddhartha, in first person, living every chapter and choosing inside it. ✅ You are walking it above.","The teachings woven deeper into play — Four Noble Truths, emptiness, compassion — discovered by playing.","Opens as OpenTeacher's first full subject; the canon keeps growing forever."],seedsTitle:"Two seeds it grows from",seed1t:"Emptiness is capacity — 空納萬有",seed1:"An empty plot is not nothing. It is room — room for the next seed. An empty mind is the same: keep it clear, and it can contain everything.",seed2t:"Karma is planted by mind — 業由心生",seed2:"The mind is a field; every thought is a seed with a future. This game teaches you to notice what you are planting — gently, by playing.",empty:"empty · capacity",tangled:"tangled thought",reset:"Start the garden over",logStart:"Welcome to your field. Empty plots are not nothing — they are capacity. Choose a seed to begin.",logPlanted:function(s){return "You planted "+s+". A thought is a seed with a future. Water it when you have attention to give."},logWatered:function(s,g){return s+" drinks. Growth "+g+"/3 — causes gather, quietly."},logNoWater:"No attention left today. Breathe once for +1 💧, or begin a new day.",logBloom:function(s){return s+" has bloomed! Tap it to gather the joy."},logGather:function(s,lesson){return "Gathered. +10 Joy. "+lesson},logTangle:"A tangled thought drifted in. Tangled is not bad — it is a seed you did not choose. Untangle it gently.",logUntangle:"Untangled, not destroyed. It becomes compost: +1 💧. Nothing in this garden is ever killed.",logBreathe:"Three slow breaths. The field settles. +1 💧.",logNewDay:function(d){return "Day "+d+". Attention refills to 3 💧. Everything grows at the speed of its causes."},logNoSeed:"Pick a seed first — the mind plants what it chooses.",logAllStories:"Every chapter is open. The garden is yours now — keep planting. It runs forever."},
+ zh:{h1:"活一次佛陀嘅一生。活住嚟學。",sub:"你就係悉達多。以第一身行過佢成個人生 — 宮殿、四門、夜半出家、苦行、菩提樹下嗰夜 — 喺造就教法嘅每個時刻入面，由內在學識啲教法。旅程下面，係你自己嘅修行花園。",status:"現況 · v1 2026-11-29 — 「旅程」（8 章第一身章節）而家玩得，種子遊戲做你嘅修行花園。",jWho:"你係悉達多 · 旅程",gardenTitle:"你嘅修行花園 — 種子遊戲",gardenHint:"章節之間，照顧你自己塊田：種一個念頭，用注意力淋佢，收成開花嘅嘢。",journeyDone:"你行完成個一生喇。旅程完成 — 隨時可以再行一次；感覺會唔同，因為你唔同咗。",nextChapter:"繼續行 →",replay:"再行一次呢一生",move:"輪到你",day:"日子",water:"注意力 💧",joy:"喜悅",bloom:"開花",pick:"1 · 揀一粒心嘅種子：",plantHint:"喺上面揀一粒種子，再撳一塊空地種落去。",waterHint:"撳一棵已種嘅植物，用 1 💧 淋佢。淋三次就會開花。",bloomHint:"有花開喇！撳佢嚟收成，解鎖一個故事。",tangleHint:"出現咗一個纏結。輕輕撳佢嚟解開 — 冇嘢會俾殺死，佢會變成肥料（+1 💧）。",dayDone:"今日完喇。準備好就撳「新一日」。",btnDay:"☀️ 新一日",btnBreathe:"🌬 呼吸（免費 💧）",stories:"佛陀嘅一生 — 由你嘅花解鎖",storiesHint:"收成花朵，逐章解鎖故事。",locked:"未解鎖 — 收成一朵花嚟打開。",endgoal:"人人、處處，都可以透過遊戲學到佛陀嘅智慧 — 玩完之後心輕咗：少啲苦，多啲喜悅。Dawn Buddha 係 OpenSchool 旗艦，亦係 Dawn 喺「不殺生・只有喜悅」法之下嘅第一隻遊戲。永遠免費，永遠運行生長。",roadmap:["v0 live-init — 成立承諾、終極目標、路線圖、老實現況。✅","第一個可玩切片：種子遊戲 — 種念頭、照顧、睇住生長。業係種出嚟，唔係罰。✅ 你玩緊。","佛陀嘅一生做成可玩旅程 — 你就係悉達多，第一身，活每一章、喺入面做抉擇。✅ 你喺上面行緊。","教義更深織入玩法 — 四聖諦、空性、慈悲 — 玩住發現。","成為 OpenTeacher 第一個完整學科；典籍永遠生長。"],seedsTitle:"佢由兩粒種子長出嚟",seed1t:"空納萬有 — 空，係容量",seed1:"空地唔係冇嘢，係有位 — 有位俾下一粒種子。空嘅心都一樣：保持清淨，就裝得落萬有。",seed2t:"業由心生 — 業，係心種出嚟",seed2:"心係一塊田，每個念頭都係一粒有將來嘅種子。呢隻遊戲教你留意自己種緊乜 — 溫柔咁，玩住學。",empty:"空 · 容量",tangled:"纏結嘅念頭",reset:"重新開始個花園",logStart:"歡迎嚟到你塊田。空地唔係冇嘢 — 係容量。揀一粒種子開始啦。",logPlanted:function(s){return "你種咗「"+s+"」。念頭係一粒有將來嘅種子。有注意力嗰陣淋下佢。"},logWatered:function(s,g){return "「"+s+"」飲咗水。生長 "+g+"/3 — 因緣靜靜咁聚緊。"},logNoWater:"今日冇注意力剩喇。呼吸一次 +1 💧，或者開始新一日。",logBloom:function(s){return "「"+s+"」開花喇！撳佢嚟收起喜悅。"},logGather:function(s,lesson){return "收成咗。+10 喜悅。"+lesson},logTangle:"一個纏結嘅念頭飄咗入嚟。纏結唔係衰 — 只係一粒你冇揀過嘅種子。輕輕解開佢。",logUntangle:"解開咗，唔係消滅咗。佢變成肥料：+1 💧。呢個花園永遠唔殺生。",logBreathe:"慢慢呼吸三次。塊田靜落嚟。+1 💧。",logNewDay:function(d){return "第 "+d+" 日。注意力回滿 3 💧。萬物按因緣生長。"},logNoSeed:"先揀一粒種子 — 心種乜，係心自己揀嘅。",logAllStories:"所有章節都開晒。個花園而家係你嘅 — 繼續種落去，佢會永遠行。"}
 };
 var L="en";
 var KEY="dawnbuddha-v1";
 var S;
-function fresh(){return {day:1,water:3,joy:0,blooms:0,unlocked:0,sel:null,plots:Array(9).fill(null),breathed:false}}
-function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.plots&&r.plots.length===9)return r}catch(e){}return fresh()}
+function fresh(){return {day:1,water:3,joy:0,blooms:0,unlocked:0,sel:null,plots:Array(9).fill(null),breathed:false,jch:0,jpicked:null}}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.plots&&r.plots.length===9){if(typeof r.jch!=="number")r.jch=0;if(!("jpicked" in r))r.jpicked=null;return r}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 function seedById(id){for(var i=0;i<SEEDS.length;i++)if(SEEDS[i].id===id)return SEEDS[i];return null}
@@ -141,8 +241,44 @@ function hint(){var t=T[L];
  if(S.plots.some(function(p){return p&&p.type==="plant"}))return t.waterHint;
  if(S.water<=0)return t.dayDone;
  return t.plantHint;}
+function renderJourney(){
+ var t=T[L];
+ document.getElementById("jWho").textContent=t.jWho;
+ document.getElementById("gardenTitle").textContent=t.gardenTitle;
+ document.getElementById("gardenHint").textContent=t.gardenHint;
+ var dots=document.getElementById("jDots");dots.innerHTML="";
+ CHAPTERS.forEach(function(c,i){
+   var d=document.createElement("span");d.className="jdot"+(i<S.jch?" done":i===S.jch?" now":"");
+   d.textContent=i<S.jch?"✓":String(i+1);dots.appendChild(d)});
+ var title=document.getElementById("jTitle"),scene=document.getElementById("jScene"),
+     prompt=document.getElementById("jPrompt"),choices=document.getElementById("jChoices"),after=document.getElementById("jAfter");
+ choices.innerHTML="";after.innerHTML="";
+ if(S.jch>=CHAPTERS.length){
+   title.textContent="☸";scene.textContent=t.journeyDone;prompt.textContent="";
+   var rb=document.createElement("button");rb.type="button";rb.className="jnext";rb.textContent=t.replay;
+   rb.onclick=function(){S.jch=0;S.jpicked=null;save();render()};after.appendChild(rb);return}
+ var ch=CHAPTERS[S.jch];
+ title.textContent=L==="en"?ch.enT:ch.zhT;
+ scene.textContent=L==="en"?ch.en:ch.zh;
+ if(S.jpicked===null){
+   prompt.textContent=L==="en"?ch.enP:ch.zhP;
+   (L==="en"?ch.enO:ch.zhO).forEach(function(o,i){
+     var b=document.createElement("button");b.type="button";b.className="jchoice";b.textContent=o;
+     b.onclick=function(){S.jpicked=i;save();render()};
+     choices.appendChild(b)});
+ }else{
+   prompt.textContent="";
+   var box=document.createElement("div");box.className="jreflect";
+   var rp=document.createElement("p");rp.style.margin="0";rp.textContent=(L==="en"?ch.enR:ch.zhR)[S.jpicked];box.appendChild(rp);
+   var tp=document.createElement("p");tp.className="jteach";tp.textContent=(L==="en"?ch.enTeach:ch.zhTeach);box.appendChild(tp);
+   after.appendChild(box);
+   var nb=document.createElement("button");nb.type="button";nb.className="jnext";nb.textContent=t.nextChapter;
+   nb.onclick=function(){S.jch+=1;S.jpicked=null;S.joy+=15;if(S.unlocked<STORIES.length&&S.jch>S.unlocked)S.unlocked=Math.min(STORIES.length,S.jch);save();render();window.scrollTo({top:0,behavior:"smooth"})};
+   after.appendChild(nb)}
+}
 function render(){
  var t=T[L];
+ renderJourney();
  document.getElementById("h1").textContent=t.h1;
  document.getElementById("sub").textContent=t.sub;
  document.getElementById("statusLine").textContent=t.status;
