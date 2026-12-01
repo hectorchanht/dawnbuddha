@@ -117,3 +117,190 @@ var SEA={enT:"The Sea Opens — Standing Still at the Water's Edge",zhT:"海分�
 c.chapters=[bySeed.ms4,bySeed.ms1,bySeed.ms6,bySeed.ms2,bySeed.ms7,SEA,bySeed.ms8,bySeed.ms9,bySeed.ms3];
 for(var k=0;k<c.chapters.length;k++){var t=c.chapters[k];t.enT=t.enT.replace(/^\d+ · /,"");t.zhT=t.zhT.replace(/^\d+ · /,"");t.enT=(k+1)+" · "+t.enT;t.zhT=(k+1)+" · "+t.zhT;}
 })();
+
+// ============================================================
+// THE SAGES SERIES (Hector's order 2026-11-21): Dawn Confucius + Dawn Jesus,
+// parallel to Dawn Buddha — one series, one naming pattern, one engine.
+// 3-TO-90 STANDARD: every sage chapter carries
+//   young: {en,zh}  — the render a 3-year-old can enter (a tiny story or song)
+//   src:   {cls,en,zh} — where the chapter comes from; cls is the evidence class:
+//          "recorded"  = in the earliest record of the teacher's own words
+//                        (Analects / the Gospels) — 如是我聞, as heard by students
+//          "tradition" = later historians or followers (Shiji, Mencius, Zuozhuan…)
+//          "legend"    = told as legend, labelled as legend in the scene
+//   view:  {en,zh} (optional) — where scholars or traditions disagree, shown as
+//          viewpoints, never settled by us.
+// The adult chapter (scene / prompt / 3 options / 3 reflections / teaching /
+// seed) is the depth a 90-year-old still respects. Same canon, layered renders.
+// ============================================================
+(function(){
+var CONFUCIUS={id:"confucius",series:"sages",brandEn:"Dawn Confucius",brandZh:"Dawn 孔子",enFig:"Confucius — Kong Qiu",zhFig:"孔子 — 孔丘",enEra:"551–479 BCE · the state of Lu · the teacher who opened the door",zhEra:"公元前551–479 · 魯國 · 打開大門嘅老師",trad:"confucian",chapters:[
+{enT:"1 · Born Poor, Good at Small Things",zhT:"1 · 出身貧賤，多能鄙事",
+en:"I am Kong Qiu. My father, an old soldier, dies when I am small; my mother raises me in Qufu with very little. Later I will say it plainly: “When I was young I was of low standing, so I became good at many humble things.” I keep accounts. I count sheep. Nobody is writing any of this down yet.",
+zh:"我係孔丘。我阿爸係個老軍人，我好細個佢就過身；阿媽喺曲阜用好少嘅嘢養大我。之後我會好直接咁講：「吾少也賤，故多能鄙事。」我記數。我數羊。暫時仲未有人將呢啲寫低。",
+enP:"A rich boy laughs that I do servants' work. I say:",zhP:"一個有錢仔笑我做下人嘅工作。我話：",
+enO:["“One day I will be above all this.”","“Then I will do the servants' work properly.”","“…Teach me what you know, and I'll teach you what I know.”"],
+zhO:["「總有一日我會高過呢一切。」","「咁我就將下人嘅工作做好佢。」","「……你教我你識嘅，我教你我識嘅。」"],
+enR:["A natural wish — and the sages' records will show the climb never quite comes. What comes instead is better: a man who never forgot what small work teaches.","Mencius preserves exactly this: as a granary keeper he said only “the accounts must be right”; keeping the herds, only “the cattle and sheep must grow strong.” Small work, done fully, is already the Way.","Already a teacher at heart. The boy who mocked me might know things I don't — that thought will grow into a school."],
+zhR:["好自然嘅願望 — 但聖賢嘅記載會顯示，個「上位」從來未真正嚟到。嚟咗嘅係更好嘅嘢：一個從未忘記細工作教識佢乜嘢嘅人。","孟子就係記低咗呢樣：做倉庫管理，佢只講「會計當而已矣」；放牧，只講「牛羊茁壯長而已矣」。細嘅工作做足，已經係道。","心入面已經係老師。笑我嗰個仔可能識啲我唔識嘅嘢 — 呢個念頭會長成一間學校。"],
+enTeach:"Teaching: no work is too small to be done with a whole heart — that is where character is trained.",zhTeach:"教法：冇工作細到唔值得用全副心機去做 — 品格就喺嗰度練成。",
+seed:{id:"cf1",icon:"🧺",en:"Seed of Humble Work",zh:"鄙事之種",lessonEn:"Do one small chore today as if it were the whole of your craft.",lessonZh:"今日做一件小事，當佢係你成門手藝咁做。"},
+young:{en:"Little Qiu had no daddy and not much money. So he learned to count sheep, and he counted them very, very carefully. 🐑🐑🐑",zh:"細路丘冇咗爸爸，屋企冇乜錢。佢學數羊，好細心、好細心咁數。🐑🐑🐑"},
+src:{cls:"recorded",en:"Analects 9.6 (吾少也賤，故多能鄙事); Mencius 5B.5 (granary keeper, herds). Father's early death: Shiji 47 — tradition.",zh:"《論語・子罕》9.6；《孟子・萬章下》5B.5（委吏、乘田）。父親早逝：《史記・孔子世家》— 傳統記載。"}},
+{enT:"2 · At Fifteen, I Set My Heart on Learning",zhT:"2 · 十有五而志於學",
+en:"There are no schools for boys like me. Learning belongs to noble houses and court scribes. So I learn wherever a person knows something: the rites from an archivist, music from a music master, anything from anyone. I will say it later: “When three of us walk together, one of them is surely my teacher.”",
+zh:"冇學校收我呢啲細路。學問屬於貴族世家同朝廷史官。所以邊個識嘢，我就喺邊個身上學：禮向守藏嘅人學，樂向樂師學，乜都向任何人學。我之後會講：「三人行，必有我師焉。」",
+enP:"An official asks why a commoner bothers to study rites he will never perform. I answer:",zhP:"一個官員問，一個平民點解要學自己永遠用唔著嘅禮。我答：",
+enO:["“Because one day I might.”","“Because I want to understand why people do what they do.”","“Because learning is a joy whether or not anyone hires me.”"],
+zhO:["「因為有一日我可能用得著。」","「因為我想明白人點解會咁做。」","「因為學習本身就係樂，有冇人請我都一樣。」"],
+enR:["Honest ambition. But learning for a post makes you a candidate; learning for its own sake makes you a scholar — he will spend his life telling the two apart.","Good — the rites, for him, are never empty forms. They are how people show respect, grief and care to each other. To learn them is to learn people.","This is the voice of the Analects' very first line: “To learn and to practise it in season — is that not a joy?” The joy does not wait for a job offer."],
+zhR:["老實嘅志向。但為咗做官而學，你係候選人；為學而學，你先係學者 — 佢會用成世去分清呢兩樣。","好 — 對佢嚟講，禮從來唔係空殼。禮係人表達尊重、哀傷同關心嘅方式。學禮，即係學人。","呢把聲就係《論語》第一句：「學而時習之，不亦說乎？」呢份樂，唔使等人請。"],
+enTeach:"Teaching: anyone can be your teacher — the good show you what to follow, the bad show you what to fix in yourself.",zhTeach:"教法：任何人都可以係你老師 — 善者你跟，不善者你喺自己身上改。",
+seed:{id:"cf2",icon:"📜",en:"Seed of the Learner",zh:"志學之種",lessonEn:"Name one person near you today who knows something you don't. Ask them.",lessonZh:"今日講出身邊一個識你唔識嘅嘢嘅人。去問佢。"},
+young:{en:"Qiu wanted to learn EVERYTHING. He asked the music man, he asked the old librarian, he asked everybody: “Can you teach me?” 🎶📚",zh:"丘乜都想學。佢問玩音樂嘅叔叔、問老圖書館伯伯、問每一個人：「你可唔可以教我？」🎶📚"},
+src:{cls:"recorded",en:"Analects 2.4 (十有五而志於學), 7.22 (三人行，必有我師焉), 19.22 (the Master learned from everyone).",zh:"《論語・為政》2.4；《述而》7.22；《子張》19.22（夫子焉不學，而亦何常師之有）。"}},
+{enT:"3 · The Open Door — 有教無類",zhT:"3 · 打開大門 — 有教無類",
+en:"I begin to teach — and I do something that has never been done: I take anyone. “From the one who brings a bundle of dried meat upward, I have never refused instruction.” A bundle of dried meat is the smallest gift there is. Into my school walk a poor boy from an alley, a rough fighter with a rooster cap, a sharp young merchant. Noble birth is not the ticket. Wanting to learn is.",
+zh:"我開始教書 — 而我做咗一樣從未有人做過嘅事：乜人都收。「自行束脩以上，吾未嘗無誨焉。」一紮乾肉係最細嘅禮物。行入我學堂嘅有陋巷嘅窮小子、戴雞冠帽嘅莽漢、精明嘅年輕商人。貴族出身唔係入場券。想學先係。",
+enP:"A nobleman complains: my school is full of the wrong sort of people. I say:",zhP:"一個貴族投訴：我間學堂塞滿啲唔啱身份嘅人。我話：",
+enO:["“In teaching, there are no classes.”","“Then send me your sons, and see who learns faster.”","“You may be right. Let me look at each of them again.”"],
+zhO:["「有教無類。」","「咁你送你啲仔嚟，睇吓邊個學得快啲。」","「你可能啱。等我再逐個睇清楚。」"],
+enR:["Four characters, 有教無類 — history's first open-door charter for education. Two and a half thousand years later, OpenSchool is built on exactly this sentence.","A teacher's confidence — and in fact the alley boy, Yan Hui, becomes the student he praises above all others. Birth told you nothing about him.","Humble — and the door still stays open. Looking again at each student, one by one, is in fact his whole method: he teaches each person differently, by who they are."],
+zhR:["四個字，有教無類 — 歷史上第一份教育開門憲章。兩千五百年後，OpenSchool 就係建喺呢句說話上面。","老師嘅自信 — 而事實上，嗰個陋巷小子顏回，成為佢最稱讚嘅學生。出身話唔到你佢係點嘅人。","謙虛 — 而道門仍然開住。逐個學生再睇清楚，其實正正係佢成個方法：佢因材施教，按每個人係乜人去教。"],
+enTeach:"Teaching: 有教無類 — the door of learning belongs to everyone who knocks.",zhTeach:"教法：有教無類 — 學問嘅大門屬於每一個敲門嘅人。",
+seed:{id:"cf3",icon:"🚪",en:"Seed of the Open Door",zh:"有教無類之種",lessonEn:"Teach one thing you know to someone the world usually overlooks.",lessonZh:"將你識嘅一樣嘢，教俾一個世界通常忽略嘅人。"},
+young:{en:"Teacher Kong had a big open door. Rich kids, poor kids, loud kids, shy kids — “Come in, come in! Everybody can learn!” 🚪😊",zh:"孔老師有一道好大嘅門，打開晒。有錢嘅、冇錢嘅、大聲嘅、怕醜嘅細路 —「入嚟，入嚟！個個都可以學！」🚪😊"},
+src:{cls:"recorded",en:"Analects 15.39 (有教無類), 7.7 (自行束脩以上). Students' backgrounds: Analects 6.11 (Yan Hui's alley), Shiji 67 (Zilu's rooster cap — tradition).",zh:"《論語・衛靈公》15.39；《述而》7.7。學生出身：《雍也》6.11（顏回陋巷）；《史記・仲尼弟子列傳》（子路冠雄雞 — 傳統記載）。"},
+view:{en:"Readings differ: most take 類 as “class or kind of person” (education regardless of background); some older commentators read it as “teaching removes the differences between people”. Both readings open the door — they disagree on where the equality sits, before or after learning.",zh:"讀法有分歧：大多數將「類」解作「出身、種類」（教育唔論背景）；有啲舊注解作「教化之後，人就冇分別」。兩種讀法都開門 — 分歧在於平等喺學之前，定係學之後。"}},
+{enT:"4 · Learn, and Practise It in Season",zhT:"4 · 學而時習之",
+en:"My school has no building, only conversations. Zilu blusters; I tell him: “Knowing is to say you know what you know, and that you don't know what you don't.” Another asks how to become a teacher; I say: “Review the old until you find the new in it.” And the thing I say most, the first thing my students will write down: to learn, and to practise it at the right time, is a joy.",
+zh:"我間學堂冇校舍，只有對話。子路吹水，我同佢講：「知之為知之，不知為不知，是知也。」另一個問點樣做老師，我話：「溫故而知新，可以為師矣。」而我講得最多、學生第一句寫低嘅：學咗，喺適當嘅時候去實踐，係一種喜悅。",
+enP:"A student sighs: there is so much to learn, and so little of it sticks. I tell him:",zhP:"一個學生嘆氣：要學嘅嘢咁多，記得住嘅咁少。我話佢知：",
+enO:["“Then learn less, and practise each thing until it is yours.”","“Study harder. Sleep less.”","“Tell me one thing you learned this month that you actually did.”"],
+zhO:["「咁就學少啲，每樣練到變成你嘅為止。」","「讀多啲。瞓少啲。」","「講一樣你今個月學咗、而又真係做咗嘅嘢俾我聽。」"],
+enR:["That is 時習 — learning that is practised in season becomes a living skill, not a list. It also becomes joy: the pleasure of a hand that knows what to do.","He himself once tried it: “I spent a whole day without eating and a whole night without sleeping, to think — it was no use. Better to learn.” Learning, not exhausting yourself, is the way.","The best question a teacher can ask. In this school, a lesson you have not lived is a lesson you have not yet learned."],
+zhR:["呢個就係「時習」— 適時去練嘅學問會變成活嘅技能，唔係一張清單。佢亦會變成樂：一隻知道點做嘅手嘅快樂。","佢自己試過：「吾嘗終日不食，終夜不寢，以思，無益，不如學也。」學，而唔係折磨自己，先係正路。","老師可以問嘅最好問題。喺呢間學堂，你未活過嘅課，就係你未學識嘅課。"],
+enTeach:"Teaching: 學而時習之，不亦說乎 — learning lived in season is the school's founding joy.",zhTeach:"教法：學而時習之，不亦說乎 — 喺適當時候活出嚟嘅學問，係學堂創立嘅喜悅。",
+seed:{id:"cf4",icon:"🎐",en:"Seed of Practice in Season",zh:"時習之種",lessonEn:"Take one thing you learned and do it today — that is how it becomes yours.",lessonZh:"攞一樣你學過嘅嘢，今日做佢 — 咁佢先會變成你嘅。"},
+young:{en:"🎵 Learn it, do it, learn it, do it — every day a little bit! Learn it, do it, now I know it — happy, happy, that's it! 🎵",zh:"🎵 學完就做，做完再學，每日學少少！學完就做，而家識咗 — 開心開心哈哈哈！🎵"},
+src:{cls:"recorded",en:"Analects 1.1 (學而時習之), 2.17 (知之為知之), 2.11 (溫故而知新), 15.31 (終日不食…不如學也).",zh:"《論語・學而》1.1；《為政》2.17、2.11；《衛靈公》15.31。"},
+view:{en:"習 is read two ways: “to review and rehearse” (the classic commentaries) or “to practise and apply” — the character's ancient form shows a young bird practising its wings. This course follows the practice reading; both are ancient.",zh:"「習」有兩種讀法：「溫習」（古注）或者「實踐、應用」— 個字古形係雛鳥練翼。本課跟實踐嘅讀法；兩種都好古老。"}},
+{enT:"5 · Office in Lu, and the Dancing Girls",zhT:"5 · 仕魯，與女樂",
+en:"In my fifties, at last, the state of Lu gives me office — the tradition says I rose to minister of justice. For a short season it works. Then the neighbouring state of Qi, nervous, sends a gift: eighty dancing girls and a hundred and twenty horses. The man who really rules Lu accepts them. For three days he does not attend court. The ritual meat of the sacrifice is not sent to me.",
+zh:"五十幾歲，魯國終於俾我官做 — 傳統話我升到大司寇。有一段短時間，行得通。然後隔籬齊國緊張，送咗份禮：八十個女樂，一百二十匹馬。真正掌權嗰個人收咗。三日唔上朝。祭肉亦冇送嚟我度。",
+enP:"My students wait to see what I will do. I:",zhP:"我啲學生等住睇我點做。我：",
+enO:["Stay, and try to win him back with patient advice.","Leave Lu — slowly, looking back.","Denounce him publicly, then leave."],
+zhO:["留低，用耐性勸佢返轉頭。","離開魯國 — 慢慢行，一路回頭望。","公開譴責佢，然後走。"],
+enR:["The loyal path — and he did advise rulers all his life. But a ruler who stops coming to court has already given his answer.","This is what the record says: Kong left. Mencius adds that he walked slowly — “this is the way to leave the country of one's parents.” Leaving is not hatred. It is refusing to pretend.","The temptation of every reformer. He chose quieter integrity: he did not curse; he simply would not stay where the Way was not being followed."],
+zhR:["忠誠嘅路 — 佢成世都有勸諫君主。但一個唔再上朝嘅君主，已經俾咗答案。","記載正係咁講：孔子行。孟子補充佢行得好慢 —「去父母國之道也。」離開唔係恨。係拒絕扮嘢。","每個改革者嘅誘惑。佢揀咗更安靜嘅正直：佢冇咒罵；佢只係唔肯留喺唔行道嘅地方。"],
+enTeach:"Teaching: when the Way is not followed, a person of integrity can leave without bitterness — and keep the Way anyway.",zhTeach:"教法：道不行，正直嘅人可以冇怨恨咁離開 — 而照樣守住條道。",
+seed:{id:"cf5",icon:"🐎",en:"Seed of the Slow Leaving",zh:"遲遲去之種",lessonEn:"If you must walk away from something, walk away without cursing it.",lessonZh:"如果你一定要離開，唔好咒罵咁離開。"},
+young:{en:"The king got shiny presents and forgot his work. Teacher Kong said, “I won't pretend this is OK,” and quietly walked away. 🎁🚶",zh:"國王收咗好多閃閃嘅禮物，唔記得做嘢。孔老師話：「我唔會扮冇事。」然後靜靜行開咗。🎁🚶"},
+src:{cls:"recorded",en:"Analects 18.4 (齊人歸女樂…孔子行); Mencius 7B.17 (leaving Lu slowly). Office as minister of justice and the 80 girls / 120 horses: Shiji 47 — tradition.",zh:"《論語・微子》18.4；《孟子・盡心下》7B.17（遲遲吾行也）。大司寇之職、女樂八十、文馬三十駟（一百二十匹）：《史記・孔子世家》— 傳統記載。"},
+view:{en:"Historians debate how high his office really was: the Shiji's “minister of justice” and stories of great reforms may be later enlargements; the Analects itself says only that he left.",zh:"史家爭論佢官位實際有幾高：《史記》講嘅「大司寇」同大改革嘅故事可能係後人放大；《論語》本身只講佢離開咗。"}},
+{enT:"6 · Fourteen Years on the Road",zhT:"6 · 周遊列國十四年",
+en:"Fourteen years, state to state, looking for one ruler who will use the Way. None will. Between Chen and Cai our food runs out; my students are too weak to stand. In Zheng, separated from the others, I am described to them as “forlorn as a stray dog from a house in mourning.” When they tell me, I laugh: “A stray dog? That is exactly right.”",
+zh:"十四年，一國去一國，搵一個肯用道嘅君主。冇一個肯。喺陳蔡之間我哋斷糧；學生餓到企唔起身。喺鄭國同其他人失散，有人咁形容我：「纍纍若喪家之狗。」佢哋話俾我聽，我笑：「喪家之狗？講得啱極！」",
+enP:"Starving in Chen, Zilu storms in, furious: “Does a gentleman also have to suffer like this?” I tell him:",zhP:"喺陳國餓緊，子路衝入嚟，好嬲：「君子亦有窮乎？」我話佢知：",
+enO:["“A gentleman holds firm in hardship. A small man in hardship lets go of everything.”","“No. This is a test. Tomorrow will be better.”","“Yes. And I am sorry I brought you here.”"],
+zhO:["「君子固窮，小人窮斯濫矣。」","「唔係。呢個係考驗。聽日會好啲。」","「係。我好抱歉帶你嚟到呢度。」"],
+enR:["His recorded answer. Everyone suffers; the difference is what suffering does to you. Hardship reveals character more surely than success.","Comfort is kind — but he did not promise it. Tomorrow was not better; it was another state that would not listen. What held was not hope but character.","Tender — and no teacher is above apology. But the deeper gift was to show Zilu that hunger cannot take away who you choose to be."],
+zhR:["佢記錄低嘅答案。人人都會受苦；分別在於苦對你做咗乜。困境比成功更清楚咁照出品格。","安慰係仁慈 — 但佢冇承諾。聽日冇好啲；只係另一個唔聽嘅國家。撐住嘅唔係希望，係品格。","溫柔 — 而且冇老師高到唔使道歉。但更深嘅禮物，係俾子路睇到：飢餓攞唔走你揀做嘅自己。"],
+enTeach:"Teaching: 知其不可而為之 — the gatekeeper's description of him: one who knows it cannot be done, and does it anyway.",zhTeach:"教法：知其不可而為之 — 守門人對佢嘅形容：明知做唔到，仍然去做。",
+seed:{id:"cf6",icon:"🐕",en:"Seed of the Stray Dog's Laugh",zh:"喪家狗之笑種",lessonEn:"When someone describes your failure accurately, laugh, agree — and keep walking.",lessonZh:"有人準確咁形容你嘅失敗，笑，認 — 然後繼續行。"},
+young:{en:"Teacher Kong walked and walked for years. Sometimes there was no food. Sometimes people laughed at him. He kept being kind anyway. 🚶‍♂️🌧️💛",zh:"孔老師行咗好多好多年。有時冇嘢食。有時人哋笑佢。佢照樣做個好人。🚶‍♂️🌧️💛"},
+src:{cls:"recorded",en:"Analects 15.2 (在陳絕糧…君子固窮), 14.38 (知其不可而為之者). The stray-dog episode: Shiji 47 — tradition.",zh:"《論語・衛靈公》15.2；《憲問》14.38。喪家之狗：《史記・孔子世家》— 傳統記載。"}},
+{enT:"7 · One Word for a Whole Life",zhT:"7 · 一言而可以終身行之",
+en:"Zigong, my clever merchant student, wants the shortcut: “Is there one word that a person can practise for their whole life?” Fourteen years of roads are in my answer. I think of every ruler who used people, every student I misjudged, every hungry night. I say: “Perhaps it is 恕 — reciprocity. What you do not want done to yourself, do not do to others.”",
+zh:"子貢，我個精明商人學生，想搵捷徑：「有一言而可以終身行之者乎？」十四年嘅路都喺我嘅答案入面。我諗起每個利用人嘅君主、每個我睇錯嘅學生、每個餓肚嘅夜晚。我話：「其恕乎！己所不欲，勿施於人。」",
+enP:"Zigong says, a little proudly: “What I don't want others to do to me, I don't want to do to them either.” I reply:",zhP:"子貢有少少得意咁講：「我不欲人之加諸我也，吾亦欲無加諸人。」我答：",
+enO:["“Zigong — that is not something you have reached yet.”","“Good. Then you have learned it.”","“Show me, not tell me — for one year.”"],
+zhO:["「賜也，非爾所及也。」","「好。咁你學識咗。」","「唔好講俾我聽，做俾我睇 — 做一年。」"],
+enR:["His recorded reply — gentle, and devastating. Saying the rule is easy at three years old; living it is unfinished at ninety. That is why it is the one word for a whole life.","Kind encouragement — but the record shows he would not flatter even his favourite students. The word takes a lifetime because every new situation asks it again.","Exactly his spirit: words in the Analects keep being tested against conduct. 恕 is only learned in the doing."],
+zhR:["佢記錄低嘅回應 — 溫和，又一刀見血。三歲講得出呢條規則；九十歲仲未活完。所以先係「終身行之」嗰一言。","仁慈嘅鼓勵 — 但記載顯示，佢連最鍾意嘅學生都唔擦鞋。呢一言要用一世，因為每個新處境都會再問一次。","正係佢嘅精神：《論語》嘅說話不停用行為去驗證。恕，只可以喺做嘅時候學識。"],
+enTeach:"Teaching: 己所不欲，勿施於人 — learnable at three, still being practised at ninety.",zhTeach:"教法：己所不欲，勿施於人 — 三歲學得識，九十歲仲練緊。",
+seed:{id:"cf7",icon:"🤲",en:"Seed of Reciprocity",zh:"恕之種",lessonEn:"Before you speak to someone today, ask: would I want this said to me?",lessonZh:"今日同人講嘢之前，問自己：我想唔想人咁同我講？"},
+young:{en:"If you don't like being pushed, don't push. If you don't like being shouted at, don't shout. That's Teacher Kong's one big word! 🤲",zh:"你唔鍾意俾人推，就唔好推人。你唔鍾意俾人鬧，就唔好鬧人。呢個就係孔老師嗰個大字！🤲"},
+src:{cls:"recorded",en:"Analects 15.24 (其恕乎！己所不欲，勿施於人), 5.12 (賜也，非爾所及也), 12.2 (the same rule told to Zhonggong).",zh:"《論語・衛靈公》15.24；《公冶長》5.12；《顏淵》12.2（亦以此告仲弓）。"},
+view:{en:"Many traditions have a form of this rule. Confucius states it in the negative (“do not do”); the Gospels record Jesus stating it in the positive (“do to others”, Matthew 7:12). Scholars disagree whether the difference is deep or only grammatical — each is taught here in its own tradition's words.",zh:"好多傳統都有呢條規則嘅某種形式。孔子用否定式（「勿施」）；福音書記載耶穌用肯定式（「你們願意人怎樣待你們，你們也要怎樣待人」，馬太 7:12）。學者對呢個分別深唔深有爭論 — 呢度各自用自己傳統嘅說話去教。"}},
+{enT:"8 · Heaven Has Bereft Me — Yan Hui",zhT:"8 · 天喪予 — 顏回",
+en:"I come home to Lu an old man, and the losses begin. My son Li dies. Then Yan Hui — the alley boy, a bowl of rice and a gourd of water, who never lost his joy — dies young. I weep so hard my students say I have gone too far. “Have I?” I answer. “If not for this man, for whom?” Then word comes from Wey: Zilu, my blustering, loyal Zilu, killed in a coup.",
+zh:"我老咗先返到魯國，然後失去一個接一個。我個仔鯉死咗。然後顏回 — 嗰個陋巷小子，一簞食一瓢飲，從未失去佢嘅樂 — 年紀輕輕就死咗。我哭到學生話我過咗分。「有慟乎？」我答。「非夫人之為慟而誰為？」然後衛國傳嚟消息：子路，我嗰個大聲又忠心嘅子路，喺政變入面被殺。",
+enP:"A student, afraid for me, asks whether a sage should grieve so openly. I say:",zhP:"一個學生擔心我，問聖人應唔應該咁公開咁傷心。我話：",
+enO:["“Grief this deep is love's last ritual. Let it be full.”","“You are right. I must master myself.”","“I do not know what a sage should do. I know what a father and a teacher does.”"],
+zhO:["「咁深嘅哀傷，係愛最後嘅禮。讓佢滿。」","「你講得啱。我要控制自己。」","「我唔知聖人應該點做。我知道一個父親、一個老師會點做。」"],
+enR:["The rites he taught were never about hiding feeling — they were vessels to hold it. Mourning, done fully, is respect made visible.","Restraint is part of his teaching too. But the record keeps his tears on purpose: the students wanted you to know the Master wept.","Perhaps the truest of the three. He never claimed to be a sage — “How would I dare call myself a sage or a humane man?” He was a person who loved his students."],
+zhR:["佢教嘅禮從來唔係收埋感受 — 禮係載住感受嘅器皿。喪，做得盡，就係睇得見嘅尊重。","克制都係佢教法嘅一部分。但記載特登留低佢嘅眼淚：學生想你知，夫子喊過。","可能係三個入面最真嗰個。佢從未自稱聖人 —「若聖與仁，則吾豈敢？」佢係一個愛佢學生嘅人。"],
+enTeach:"Teaching: love fully, grieve fully — the rites exist to hold the heart, not to hide it.",zhTeach:"教法：愛得盡，哀得盡 — 禮係用嚟載住個心，唔係收埋佢。",
+seed:{id:"cf8",icon:"🍚",en:"Seed of Yan Hui's Bowl",zh:"一簞食之種",lessonEn:"Find joy today in something as plain as a bowl of rice and a cup of water.",lessonZh:"今日喺一碗飯、一杯水咁平淡嘅嘢入面搵樂。"},
+young:{en:"Teacher Kong's best friend-student died, and Teacher Kong cried and cried. It's OK to cry when you miss someone you love. 💧🤍",zh:"孔老師最好嘅學生死咗，孔老師喊咗好耐好耐。掛住你愛嘅人，喊係冇問題嘅。💧🤍"},
+src:{cls:"recorded",en:"Analects 11.8–11.10 (death of Li; 天喪予; 子哭之慟), 6.11 (一簞食，一瓢飲), 7.34 (若聖與仁，則吾豈敢). Zilu's death in Wey: Zuozhuan, Ai 15 — tradition.",zh:"《論語・先進》11.8–11.10；《雍也》6.11；《述而》7.34。子路死於衛：《左傳・哀公十五年》— 傳統記載。"}},
+{enT:"9 · Seventy, and the Heart's Desire",zhT:"9 · 七十而從心所欲",
+en:"Back in Lu, no office, a few years left. I put the old texts in order — the tradition says the Odes, the Documents, the annals of Lu. “I transmit; I do not invent. I trust and love the ancient.” One evening I sum up my whole life in six sentences, and my students write them down: at fifteen, learning; at thirty, standing; at forty, no doubts; at fifty, knowing Heaven's mandate; at sixty, an ear that hears; at seventy, following my heart's desire without crossing the line.",
+zh:"返到魯國，冇官職，剩低幾年。我整理舊典籍 — 傳統話係《詩》、《書》、魯國嘅《春秋》。「述而不作，信而好古。」有一晚我用六句總結我成世，學生寫低咗：十五志於學，三十而立，四十而不惑，五十而知天命，六十而耳順，七十而從心所欲，不踰矩。",
+enP:"A young student asks which of the six stages was hardest. I say:",zhP:"一個年輕學生問，六個階段邊個最難。我話：",
+enO:["“The first — choosing to learn at all.”","“The last — when wanting and right became the same thing.”","“Ask me again when you are seventy.”"],
+zhO:["「第一個 — 決定去學。」","「最後一個 — 想做嘅同應該做嘅變成同一樣。」","「等你七十歲再問我。」"],
+enR:["Everything grew from that one choice at fifteen. A school is just many people making the first choice together.","The summit of the whole Analects: freedom and goodness meeting at last. A three-year-old wants freely; a sage wants freely and well. Seventy years between them.","A teacher's joke — and the most honest answer. The map is only understood by walking it. That is why it is written down for the walkers who come after."],
+zhR:["一切都由十五歲嗰個決定長出嚟。一間學校，只係好多人一齊做第一個決定。","成部《論語》嘅頂峰：自由同善終於相遇。三歲細路自由咁想；聖人自由咁想而又想得啱。之間係七十年。","老師嘅笑話 — 亦係最老實嘅答案。張地圖只有行過先明。所以佢寫低，俾後來行嘅人。"],
+enTeach:"Teaching: a whole life is a curriculum — 從心所欲，不踰矩: at the end, the heart and the right way walk as one.",zhTeach:"教法：一生就係一個課程 — 從心所欲，不踰矩：到最後，心同正道並肩而行。",
+seed:{id:"cf9",icon:"🪜",en:"Seed of the Six Stages",zh:"六階之種",lessonEn:"Write your own six sentences: where were you at each decade, and where do you want to be?",lessonZh:"寫你自己嘅六句：每個十年你喺邊，想去邊？"},
+young:{en:"When Teacher Kong was old, he said: “I learned and learned my whole life, and now being good feels easy, like breathing.” 🪜👴",zh:"孔老師老咗，佢話：「我學咗成世，而家做好人好自然，好似呼吸咁。」🪜👴"},
+src:{cls:"recorded",en:"Analects 2.4 (吾十有五而志於學…七十而從心所欲，不踰矩), 7.1 (述而不作，信而好古). Editing the Odes, Documents and Spring and Autumn: Shiji 47, Mencius 3B.9 — tradition.",zh:"《論語・為政》2.4；《述而》7.1。刪詩書、作春秋：《史記・孔子世家》、《孟子・滕文公下》3B.9 — 傳統記載。"},
+view:{en:"Whether Confucius himself edited the Odes or wrote the Spring and Autumn is one of the oldest debates in Chinese scholarship. Tradition says yes; many modern historians doubt it. This course keeps both.",zh:"孔子係咪親自刪《詩》、作《春秋》，係中國學術最古老嘅爭論之一。傳統話係；好多現代史家懷疑。本課兩種都保留。"}},
+{enT:"10 · He Wrote Nothing Down — the Students Did",zhT:"10 · 佢冇寫低 — 學生寫",
+en:"In 479 BCE, at seventy-three, I die in Lu. I never wrote a book of my own sayings. My students mourn three years at my grave; Zigong builds a hut and stays three more. Then they do the thing that saves everything: each brings what they heard — 子曰, “the Master said” — and their students compile it. The Analects is a book of memories, written by the people I taught. Like 如是我聞: thus have I heard.",
+zh:"公元前479年，七十三歲，我喺魯國過身。我從未寫過一本自己說話嘅書。學生喺我墓前守喪三年；子貢喺墓邊搭屋再守三年。然後佢哋做咗一件救返一切嘅事：每人帶嚟自己聽過嘅 —「子曰」— 再由佢哋嘅學生編成書。《論語》係一本回憶錄，由我教過嘅人寫。好似「如是我聞」：我係咁聽到嘅。",
+enP:"Two and a half thousand years later, a child opens the first page. What should they feel?",zhP:"兩千五百年後，一個細路打開第一頁。佢應該感受到乜？",
+enO:["“That this is a teacher's voice, remembered with love.”","“That these are rules to obey.”","“That they could be the next student in this classroom.”"],
+zhO:["「呢把係老師嘅聲，用愛記住嘅。」","「呢啲係要服從嘅規條。」","「佢可以係呢個課室下一個學生。」"],
+enR:["That is what “子曰” really carries: not a lawgiver's decree, but a student saying “I was there; this is what he said to us.” Recorder fidelity is love's form of accuracy.","Later empires did make it a rulebook for exams and officials — that is history too. But the Analects itself is full of questions, jokes, arguments and tears. Read it as conversation first.","Exactly — the classroom is still open. 有教無類 was never only for his own students. OpenSchool simply keeps the door where he left it: open."],
+zhR:["「子曰」真正承載嘅係呢樣：唔係立法者嘅命令，而係一個學生話「我當時喺度，佢係咁同我哋講」。記錄者嘅忠實，係愛嘅精確形式。","後世帝國確實將佢變成科舉同官員嘅規條書 — 呢個都係歷史。但《論語》本身充滿問題、笑話、爭論同眼淚。先當佢係對話咁讀。","正係 — 課室仍然開住。有教無類從來唔只係俾佢自己嘅學生。OpenSchool 只係將道門留喺佢放低嘅位置：打開。"],
+enTeach:"Teaching: a teacher who writes nothing can live forever — if the students remember faithfully. 如是我聞.",zhTeach:"教法：一個乜都冇寫嘅老師可以永遠活落去 — 只要學生忠實咁記住。如是我聞。",
+seed:{id:"cf10",icon:"🖋️",en:"Seed of the Faithful Recorder",zh:"記錄者之種",lessonEn:"Write down one thing a teacher said to you, exactly as you heard it, before it fades.",lessonZh:"將一個老師同你講過嘅一句說話，照你聽到嘅原樣寫低，趁佢未褪色。"},
+young:{en:"Teacher Kong never wrote a book. His students remembered what he said and wrote it down — so now YOU can hear him too! 📖✨",zh:"孔老師從來冇寫書。佢啲學生記住佢講過嘅嘢，寫咗落嚟 — 所以而家你都聽得到佢講嘢！📖✨"},
+src:{cls:"recorded",en:"Death in 479 BCE: Zuozhuan, Ai 16; Shiji 47. Three years' mourning and Zigong's extra three: Mencius 3A.4. Compilation by disciples: Hanshu, Yiwenzhi (門人相與輯而論纂，故謂之論語).",zh:"卒於公元前479年：《左傳・哀公十六年》、《史記・孔子世家》。守喪三年、子貢再三年：《孟子・滕文公上》3A.4。門人編纂：《漢書・藝文志》（門人相與輯而論纂，故謂之論語）。"},
+view:{en:"When was the Analects compiled? Tradition: by the second generation of students (it calls Zengzi and Youzi “Master”, so their students were editing). Some modern scholars argue it grew in layers over two or three centuries. The Book of Rites （禮記）, also tied to his school, was compiled later still, in the Han dynasty, from his followers' writings.",zh:"《論語》幾時編成？傳統：第二代學生（書中稱曾子、有子做「子」，所以係佢哋嘅學生編）。有現代學者認為佢經過兩三個世紀分層累積。同佢學派有關嘅《禮記》仲要更遲，喺漢代由後學嘅著作編成。"}}
+]};
+
+var SAMARITAN={enT:"The Good Samaritan — Who Became the Neighbour?",zhT:"好撒瑪利亞人 — 邊個成為咗鄰舍？",
+en:"A lawyer stands up to test me: what must I do to inherit eternal life? I hand the question back; he answers well — love God with everything, and love your neighbour as yourself. Then, wanting to justify himself: “And who is my neighbour?” So I tell a story. A man going down from Jerusalem to Jericho falls among robbers, is stripped, beaten, left half dead. A priest passes by on the other side. A Levite passes by on the other side. Then a Samaritan — the one my listeners least expect to be the hero — sees him, and is moved with compassion.",
+zh:"一個律法師企起身試探我：我要做乜先可以承受永生？我將問題交返俾佢；佢答得好 — 盡心愛神，又要愛鄰舍如同自己。然後，想證明自己啱：「邊個係我嘅鄰舍？」於是我講一個故事。一個人由耶路撒冷落耶利哥，遇到強盜，被剝光、打傷，丟低半生死。一個祭司由另一邊行過。一個利未人由另一邊行過。然後一個撒瑪利亞人 — 我啲聽眾最估唔到會係英雄嘅人 — 見到佢，動咗慈心。",
+enP:"The Samaritan binds the wounds with oil and wine, sets the man on his own animal, pays the innkeeper two denarii and promises more. I turn to the lawyer: which of these three became a neighbour to the man? He answers — and I say:",zhP:"撒瑪利亞人用油同酒包紮傷口，扶佢上自己隻牲口，俾店主兩錢銀，仲應承會再俾。我轉頭問律法師：呢三個人，邊個成為咗呢個人嘅鄰舍？佢答咗 — 我話：",
+enO:["“Go, and do likewise.”","“Now you know who your neighbour is.”","“And which of the three would you have been, on that road?”"],
+zhO:["「你去照樣行罷。」","「而家你知邊個係你鄰舍喇。」","「喺嗰條路上，你會係三個入面邊一個？」"],
+enR:["The recorded ending. Notice what the story did: he asked “who is my neighbour?” — a question about whom he must love. The story answered “who became a neighbour?” — a question about what he must do.","Close — but the story quietly refuses that question. The neighbour is not a category of people you owe; it is what you become when you stop on the road.","The question that follows every reader home. A child answers it at once; a ninety-year-old remembers the times they crossed to the other side. That is why the story never ends."],
+zhR:["記載嘅結尾。留意個故事做咗乜：佢問「邊個係我嘅鄰舍？」— 一個關於佢要愛邊個嘅問題。故事答嘅係「邊個成為咗鄰舍？」— 一個關於佢要做乜嘅問題。","接近 — 但個故事靜靜咁拒絕咗嗰個問題。鄰舍唔係一類你欠佢嘅人；係你喺路上停低時變成嘅嘢。","跟每個讀者返屋企嘅問題。細路即刻答得出；九十歲嘅人會記起自己由另一邊行過嘅時候。所以呢個故事永遠講唔完。"],
+enTeach:"Teaching: love your neighbour as yourself — and the neighbour is whoever you stop for.",zhTeach:"教法：愛鄰舍如同自己 — 而鄰舍，就係你為佢停低嘅人。",
+seed:{id:"js10",icon:"🫒",en:"Seed of the One Who Stopped",zh:"停低嘅人之種",lessonEn:"Today, when you are tempted to pass by on the other side — stop, once.",lessonZh:"今日，當你想由另一邊行過嗰陣 — 停低，一次。"},
+young:{en:"A man got hurt on the road. Two people walked past. 🚶🚶 But one kind traveller stopped, put on bandages, and took him somewhere safe. Be the one who stops! 🩹💛",zh:"有個人喺路上受咗傷。兩個人行過咗。🚶🚶 但一個好心嘅旅人停低，幫佢包紮，帶佢去安全嘅地方。做嗰個停低嘅人！🩹💛"},
+src:{cls:"recorded",en:"Luke 10:25–37 (the parable is in Luke only). Love of neighbour: Leviticus 19:18, quoted in Mark 12:31.",zh:"路加福音 10:25–37（呢個比喻只見於路加）。愛鄰舍：利未記 19:18，馬可福音 12:31 引用。"},
+view:{en:"Why did the priest and Levite pass by? The story does not say. Some readers point to purity laws about touching the dead; others say that reading excuses them too easily. Christians have also read the Samaritan as Jesus himself. These are viewpoints; the story leaves the question with the listener.",zh:"祭司同利未人點解行過？故事冇講。有讀者指向觸碰死人嘅潔淨律法；亦有人話咁讀太輕易放過佢哋。基督徒亦有將撒瑪利亞人讀成耶穌自己。呢啲係觀點；故事將問題留俾聽嘅人。"}};
+
+// Dawn Jesus — the 3-to-90 layer for the existing nine chapters, keyed by seed id.
+var JLAYER={
+js4:{young:{en:"Baby Jesus was born in a little stable, with animals all around. Then he grew up helping his daddy make things out of wood. 🐑🪵",zh:"BB耶穌喺一個細細嘅馬棚出世，周圍有好多動物。之後佢大個，幫爸爸用木做嘢。🐑🪵"},src:{cls:"recorded",en:"Luke 2 and Matthew 2 (the birth stories appear in these two Gospels only); Luke 2:41–52 (the boy in the temple); Mark 6:3 (“the carpenter”).",zh:"路加福音第2章、馬太福音第2章（出生故事只見於呢兩卷）；路加 2:41–52；馬可 6:3（「木匠」）。"},view:{en:"Historians generally accept Nazareth as his home town; the Bethlehem birth and the flight to Egypt are told differently in Matthew and Luke, and scholars weigh them differently. The Gospels are the recorded account; how much is history is debated, and we show that.",zh:"史家一般接受拿撒勒係佢嘅家鄉；伯利恆出生同逃往埃及，馬太同路加講法唔同，學者評價唔同。福音書係記錄；當中幾多係歷史有爭論，我哋照實展示。"}},
+js1:{young:{en:"Jesus walked into the river, and his cousin John washed him with the water. Then Jesus went to the quiet desert to think and pray. 🌊🏜️",zh:"耶穌行入條河，佢表哥約翰用水幫佢洗。然後耶穌去咗安靜嘅曠野，諗嘢同祈禱。🌊🏜️"},src:{cls:"recorded",en:"Mark 1:9–13; Matthew 3:13–4:11; Luke 3:21–22, 4:1–13 (baptism and the three temptations).",zh:"馬可 1:9–13；馬太 3:13–4:11；路加 3:21–22、4:1–13（受洗與三個試探）。"}},
+js5:{young:{en:"Jesus said “Come with me!” to fishermen. And he ate dinner with people nobody else wanted to sit with. Everybody gets a seat! 🎣🍞",zh:"耶穌同漁夫講：「跟我嚟！」佢仲同冇人想坐埋一齊嘅人食晚飯。個個都有位坐！🎣🍞"},src:{cls:"recorded",en:"Mark 1:16–20, 2:13–17; Matthew 9:9–13 (“I desire mercy, not sacrifice”, quoting Hosea 6:6).",zh:"馬可 1:16–20、2:13–17；馬太 9:9–13（「我喜愛憐恤，不喜愛祭祀」，引何西阿 6:6）。"}},
+js2:{young:{en:"Jesus sat on a hill and said: “Happy are the gentle. Happy are the kind. Happy are the ones who make peace.” 🌄🕊️",zh:"耶穌坐喺山上講：「溫柔嘅人有福。仁慈嘅人有福。締造和平嘅人有福。」🌄🕊️"},src:{cls:"recorded",en:"Matthew 5–7 (the Sermon on the Mount); a shorter parallel in Luke 6:17–49 (the Sermon on the Plain).",zh:"馬太福音 5–7章（山上寶訓）；較短嘅平行記載見路加 6:17–49（平原寶訓）。"},view:{en:"Scholars debate whether Matthew 5–7 was one sermon on one day, or Jesus' teachings gathered by Matthew into one great speech — Luke places a shorter version on a plain.",zh:"學者爭論馬太 5–7 係咪一日一篇講道，定係馬太將耶穌嘅教導集合成一篇大講章 — 路加將較短版本放喺平原。"}},
+js6:{young:{en:"A little lamb got lost. The shepherd looked and looked — and found it! Everybody had a party. You matter that much. 🐑🎉",zh:"一隻小羊蕩失路。牧羊人搵呀搵 — 搵到喇！大家開派對。你就係咁重要。🐑🎉"},src:{cls:"recorded",en:"Luke 15 (the lost sheep, the lost coin, the lost son); the lost sheep also in Matthew 18:12–14.",zh:"路加福音第15章（失羊、失錢、浪子）；失羊亦見馬太 18:12–14。"}},
+js7:{young:{en:"In the big temple, people were cheating poor families. Jesus got very cross and tipped the tables over: “This is a house for praying!” 🏛️",zh:"喺大聖殿入面，有人呃啲窮家庭。耶穌好嬲，推翻咗啲枱：「呢度係禱告嘅地方！」🏛️"},src:{cls:"recorded",en:"Mark 11:15–18; Matthew 21:12–13; Luke 19:45–46; John 2:13–22.",zh:"馬可 11:15–18；馬太 21:12–13；路加 19:45–46；約翰 2:13–22。"},view:{en:"Mark, Matthew and Luke place the temple scene in Jesus' last week; John places it at the beginning. Scholars debate whether there was one event or two, and what it meant.",zh:"馬可、馬太、路加將聖殿一幕放喺耶穌最後一週；約翰放喺開頭。學者爭論係一件事定兩件，同埋佢嘅意思。"}},
+js3:{young:{en:"At the last dinner, Jesus washed his friends' feet — the teacher helping like a helper. Being great means helping. 🦶💧",zh:"最後一餐，耶穌幫佢啲朋友洗腳 — 老師好似幫手咁幫人。偉大就係幫人。🦶💧"},src:{cls:"recorded",en:"John 13:1–17 (washing feet); Mark 14:22–42 (the last supper and Gethsemane).",zh:"約翰 13:1–17（洗腳）；馬可 14:22–42（最後晚餐與客西馬尼）。"}},
+js8:{young:{en:"Some people hurt Jesus very badly. Even then, he said: “Please forgive them.” That's the bravest kind of love. ✝️🤍",zh:"有啲人好傷害耶穌。就算咁，佢都講：「求你原諒佢哋。」呢個係最勇敢嘅愛。✝️🤍"},src:{cls:"recorded",en:"Mark 15:33–37 (“My God, why have you forsaken me?”, Psalm 22:1); Luke 23:34 (“Father, forgive them”).",zh:"馬可 15:33–37（「我的神，為甚麼離棄我？」詩篇 22:1）；路加 23:34（「父啊，赦免他們」）。"},view:{en:"The crucifixion under Pontius Pilate is among the best-attested facts of Jesus' life, reported outside the Gospels too (Tacitus, Annals 15.44). Luke 23:34 is missing from some early manuscripts — scholars debate whether it is original.",zh:"耶穌喺本丟彼拉多手下釘十字架，係佢一生記載最確實嘅事之一，福音書以外亦有記錄（塔西佗《編年史》15.44）。路加 23:34 喺部分早期抄本缺失 — 學者爭論係咪原文。"}},
+js9:{young:{en:"On Sunday morning, his friends came — and the tomb was empty! Mary heard him say her name, and she knew him. 🌅",zh:"星期日朝早，佢啲朋友嚟到 — 個墳係空嘅！馬利亞聽到佢叫佢個名，就認出佢。🌅"},src:{cls:"recorded",en:"Mark 16:1–8; John 20:1–18 (Mary Magdalene); Luke 24:13–35 (the road to Emmaus).",zh:"馬可 16:1–8；約翰 20:1–18（抹大拉馬利亞）；路加 24:13–35（以馬忤斯路上）。"},view:{en:"The resurrection is the centre of Christian faith. Historians can report that the first followers sincerely proclaimed it; whether it happened is a question of faith that history alone cannot settle. Both are presented here — neither is imposed.",zh:"復活係基督信仰嘅中心。史家可以報告：最早嘅跟隨者真誠咁宣講佢；佢有冇發生，係一個單靠歷史解決唔到嘅信仰問題。兩樣都喺度展示 — 冇一樣強加於人。"}}
+};
+
+var E=window.EXTRA_COURSES;
+if(!E.some(function(c){return c.id==="confucius"}))E.push(CONFUCIUS);
+var J=null;for(var i=0;i<E.length;i++)if(E[i].id==="jesus")J=E[i];
+if(J){
+ J.series="sages";J.brandEn="Dawn Jesus";J.brandZh="Dawn 耶穌";
+ J.chapters.forEach(function(ch){var l=ch.seed&&JLAYER[ch.seed.id];if(l){ch.young=l.young;ch.src=l.src;if(l.view)ch.view=l.view}});
+ if(!J.chapters.some(function(ch){return ch.seed&&ch.seed.id==="js10"})){
+  var at=-1;for(var k=0;k<J.chapters.length;k++)if(J.chapters[k].seed&&J.chapters[k].seed.id==="js6")at=k;
+  J.chapters.splice(at<0?J.chapters.length:at+1,0,SAMARITAN);
+ }
+ for(var n=0;n<J.chapters.length;n++){var t=J.chapters[n];t.enT=(n+1)+" · "+t.enT.replace(/^\d+ · /,"");t.zhT=(n+1)+" · "+t.zhT.replace(/^\d+ · /,"");}
+}
+window.SAGES=["confucius","jesus"];
+})();

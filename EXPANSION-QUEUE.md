@@ -14,6 +14,15 @@ Lives shelf and its classic to the Classics shelf in
 `~/workspace/build-openclassics/index.html` and redeploy that site in the
 same run (project `openclassics`, repo `hectorchanht/openclassics`).
 
+## The Sages series + the 3-to-90 standard (Hector 2026-11-21, shipped 2026-12-01)
+
+Dawn Confucius and Dawn Jesus are the Sages series, parallel to Dawn Buddha
+(`series:"sages"`, `brandEn/brandZh` on the course; `window.SAGES` lists them).
+Every sage chapter MUST carry `young:{en,zh}` (the age-3 render: a story or
+song line), `src:{cls,en,zh}` (cls = recorded | tradition | legend) and, where
+scholars or traditions disagree, `view:{en,zh}`. New sages join the list and
+the same layer. `node --test test/` fails if any of this goes missing.
+
 ## The rules every expansion run obeys
 
 1. **One item per run.** Finish it fully (author → gate → deploy → push →
@@ -67,8 +76,8 @@ same run (project `openclassics`, repo `hectorchanht/openclassics`).
 - [ ] dogen 道元 — Eihei-ji, "to study the self is to forget the self" (Japan)
 - [ ] francis 聖方濟各 (Saint Francis) — rich youth → poverty → the animals
       and the sun as family
-- [ ] confucius 孔子 (Confucius) — the teacher who never got his state, and
-      taught anyway for 3,000 disciples
+- [x] confucius 孔子 (Confucius) — DONE 2026-12-01 as **Dawn Confucius**
+      (Sages series): 10 chapters, full arc, 3-to-90 layer (young/src/view)
 - [ ] socrates 蘇格拉底 (Socrates) — the questions, the trial, the cup
 - [ ] plato 柏拉圖 (Plato) — the student who wrote it all down: the cave,
       the Academy, the Republic, watching Socrates die and building anyway
@@ -166,8 +175,8 @@ Modern witnesses:
 - [ ] buddha + Vimalakirti 維摩詰經 — the layman who out-taught the monks
 - [ ] jesus + The Prodigal Son 浪子回頭 — a parable chapter, played as the
       younger son, then as the elder
-- [ ] jesus + The Good Samaritan 好撒瑪利亞人 — played as the traveller,
-      then as the one who stopped
+- [x] jesus + The Good Samaritan 好撒瑪利亞人 — DONE 2026-12-01 (Dawn Jesus
+      ch.6, after the parables of the lost; Luke 10:25–37)
 - [ ] xuanzang + Heart Sutra, the 260 characters 心經 — the translation desk
       chapter (pairs with Buddha ch.9)
 - [ ] huineng + Platform Sutra ch. on meditation & wisdom 壇經・定慧 —
@@ -228,3 +237,4 @@ chronological places and adding the missing episodes around them.
 - 2026-11-29 · huineng 慧能 (Queue D #3) — deepened 3→9, in-chat by MM (Hector: 「開始做定先」— pre-running the queue).
 - 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM.
 - 2026-11-29 · moses 摩西 (Queue D #5) — deepened 3→9 (deduped against the compressed originals), in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
+- 2026-12-01 · confucius 孔子 (Queue A, as Dawn Confucius) + jesus + Good Samaritan (Queue B) — the Sages series first slice, with the 3-to-90 layer on all 20 sage chapters.
