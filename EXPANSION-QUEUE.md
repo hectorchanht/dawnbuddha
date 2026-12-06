@@ -218,11 +218,11 @@ chronological places and adding the missing episodes around them.
       Confucius meeting, gatekeeper follows, deified/buried/dug-up afterlife)
 - [x] huineng 慧能 — DONE 2026-11-29 (3→9: childhood & father's death, threshing yard, midnight robe & the chase, 15 years among hunters, Caoxi 37 years, death & the body at Nanhua)
 - [x] xuanzang 玄奘 — DONE 2026-11-29 (3→10: child monk & the vow, refused petition, Gaochang oath, shadow cave, great debate, Indus toll, death mid-translation)
-- [ ] moses 摩西 (3→~9) — add: the basket & the princess, exile in Midian
+- [x] moses 摩西 (3→~9) — DONE 2026-11-29 (commit a75d7d9; checkbox marked 2026-12-06 as bookkeeping — the Done log already recorded it, the box was missed) — add: the basket & the princess, exile in Midian
       & Jethro, the plagues as confrontation, Sinai & the shattered first
       tablets, the people's rebellions & his intercessions, his own
       exclusion from the land, death & the unknown grave
-- [ ] nagarjuna 龍樹 (3→~8) — add: the Brahmin youth & the alchemy years
+- [x] nagarjuna 龍樹 (3→~8) — DONE 2026-12-06 (3→9: the alchemy years, the turning, letters to the king, Nalanda abbacy, the debates, the single blade) — add: the Brahmin youth & the alchemy years
       (legend, labelled), the conversion, Nalanda abbacy, the letters to
       the king (Suhrillekha), the debate challenges, death traditions
 - [ ] bodhidharma 達摩 (3→~8) — add: the Indian prince/monk traditions,
@@ -238,3 +238,4 @@ chronological places and adding the missing episodes around them.
 - 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM.
 - 2026-11-29 · moses 摩西 (Queue D #5) — deepened 3→9 (deduped against the compressed originals), in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
 - 2026-12-01 · confucius 孔子 (Queue A, as Dawn Confucius) + jesus + Good Samaritan (Queue B) — the Sages series first slice, with the 3-to-90 layer on all 20 sage chapters.
+- 2026-12-06 · nagarjuna 龍樹 (Queue D #6) — deepened 3→9 to the Depth Standard, by MM (auto-expansion run). Audit note: the workspace was stale vs GitHub/live (Dec 1 Sages work — Confucius 10 ch. + Jesus ch.10 — had shipped from elsewhere); synced workspace from GitHub main first, then deepened on the fresh base. Also marked moses [x] as bookkeeping (done 2026-11-29, commit a75d7d9; box had been missed).
