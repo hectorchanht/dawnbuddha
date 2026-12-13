@@ -225,9 +225,10 @@ chronological places and adding the missing episodes around them.
 - [x] nagarjuna 龍樹 (3→~8) — DONE 2026-12-06 (3→9: the alchemy years, the turning, letters to the king, Nalanda abbacy, the debates, the single blade) — add: the Brahmin youth & the alchemy years
       (legend, labelled), the conversion, Nalanda abbacy, the letters to
       the king (Suhrillekha), the debate challenges, death traditions
-- [ ] bodhidharma 達摩 (3→~8) — add: the Indian prince/monk traditions,
-      the sea voyage & Canton arrival, Liang court aftermath, the years at
-      Shaolin, the poison attempts (legend), death & the single sandal
+- [x] bodhidharma 達摩 (3→8) — DONE 2026-12-13 (prince/monk origins with
+      traditions kept apart, three years on the water to Canton, one reed
+      across the Yangtze, skin-flesh-bone-marrow + the poison cup, death &
+      the single sandal) — Queue D complete: every stub is now a full arc
 
 ## Done log
 
@@ -238,4 +239,5 @@ chronological places and adding the missing episodes around them.
 - 2026-11-29 · xuanzang 玄奘 (Queue D #4) — deepened 3→10, in-chat by MM.
 - 2026-11-29 · moses 摩西 (Queue D #5) — deepened 3→9 (deduped against the compressed originals), in-chat by MM. Same day: Queue A2 discovered roster added (24 figures) + 5 classics + 3 places, on Hector's 「發掘更加多人物加落去」.
 - 2026-12-01 · confucius 孔子 (Queue A, as Dawn Confucius) + jesus + Good Samaritan (Queue B) — the Sages series first slice, with the 3-to-90 layer on all 20 sage chapters.
+- 2026-12-13 · bodhidharma 達摩 (Queue D #7, last) — deepened 3→8 to the Depth Standard, by MM (auto-expansion run), commit a715e67b6673699ddce938760297a7e24fa1bcc1. Queue D is now complete; next run takes Queue A (paul 聖保羅).
 - 2026-12-06 · nagarjuna 龍樹 (Queue D #6) — deepened 3→9 to the Depth Standard, by MM (auto-expansion run), commit 4e64da932815b25b7dc05ecd3e6fae0f4c0c8b8f. Audit note: the workspace was stale vs GitHub/live (Dec 1 Sages work — Confucius 10 ch. + Jesus ch.10 — had shipped from elsewhere); synced workspace from GitHub main first, then deepened on the fresh base. Also marked moses [x] as bookkeeping (done 2026-11-29, commit a75d7d9; box had been missed).
