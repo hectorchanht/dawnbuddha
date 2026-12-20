@@ -232,6 +232,7 @@ chronological places and adding the missing episodes around them.
 
 ## Done log
 
+- 2026-12-20 · paul 聖保羅 (Queue A #2, first new life after Queue D completed) — 10 chapters, full arc (Tarsus, persecutor, Damascus road, Arabia/basket, Lystra, one-table fight, Philippi/Athens/Corinth, letters & thorn, Malta shipwreck, old prisoner in Rome), by MM (auto-expansion run), commit 7d3c9107cefae812cc8571cc2ce14dd8a573d8cf. OpenClassics Lives + Classics (Letters of Paul) shelves updated same run, commit 7c7e31b880dff02d328ca2f2c2296f14553a2184 (workspace index first synced from live — it carried Dawn Confucius + dawn-chrome the local copy lacked). Next: Queue A shiva 濕婆.
 - 2026-11-29 · laozi 老子 (Queue A #1) — proof-of-pipeline run by MM in-chat.
 - 2026-11-29 · jesus 耶穌 (Queue D #1) — deepened 3→9 to the Depth Standard, in-chat by MM.
 - 2026-11-29 · laozi 老子 (Queue D #2) — deepened 3→8, in-chat by MM.
