@@ -63,7 +63,7 @@ the same layer. `node --test test/` fails if any of this goes missing.
 ## Queue A — Lives (in order)
 
 - [x] laozi 老子 — DONE 2026-11-29 (proof run, shipped with the pipeline)
-- [ ] paul 聖保羅 (Saint Paul) — persecutor → Damascus road → shipwrecks & letters
+- [x] paul 聖保羅 (Saint Paul) — DONE 2026-12-20 (10 chapters, full arc: Tarsus/two names, the persecutor holding the coats, Damascus road, Arabia & the basket, Lystra stoning, the one-table fight, Philippi/Athens/Corinth, the letters & the thorn, shipwreck at Malta, the old prisoner in Rome; removed from COMING_LIVES, OpenClassics Lives + Classics shelves updated same run)
 - [ ] shiva 濕婆 (Shiva) — told as the seeker's journey to Kailash (stories of
       stillness, the dance, the third eye); the divine figure is met, not
       impersonated — keep the first-person frame as the devotee-seeker
