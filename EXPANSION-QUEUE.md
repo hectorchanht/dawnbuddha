@@ -52,6 +52,9 @@ the same layer. `node --test test/` fails if any of this goes missing.
    script; Playwright playtest at 360px: shelf renders the new card, the
    new course walks start-to-finish, seed is granted and plantable, zero
    page errors, NO STRETCH. A failed gate = no deploy; note it here.
+   Also `node --test test/` and `node scripts/dawn-chrome.mjs check` (shared
+   chrome; a stale workspace index.html once dropped it — sync from GitHub
+   main before editing).
 5. **Ship the Dawn way.** Copy index.html + courses.js to `dist/`, deploy
    with `~/workspace/venvs/deploy/bin/python ~/workspace/pages-deploy-dir.py
    dawnbuddha <dist>`, push the same files to `hectorchanht/dawnbuddha`
