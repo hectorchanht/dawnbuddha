@@ -21,7 +21,7 @@ h1{font-size:clamp(30px,7vw,54px);line-height:1.12;margin:18px 0 8px;overflow-wr
 h2{font-size:23px;margin:40px 0 10px;color:#e8b34b}
 p,li{max-width:680px;overflow-wrap:anywhere}
 button{font:inherit;cursor:pointer}
-.lang{background:#1a1a22;color:#f2f0ea;border:1px solid #34343e;border-radius:999px;padding:6px 14px}
+.btn{background:#1a1a22;color:#f2f0ea;border:1px solid #34343e;border-radius:999px;padding:6px 14px}
 .status{display:inline-block;max-width:100%;border:1px solid #e8b34b;color:#e8b34b;border-radius:999px;padding:6px 14px;font-size:14px;margin-top:14px;overflow-wrap:anywhere}
 .seedcard{border:1px solid #26262e;border-radius:16px;padding:16px 18px;margin:14px 0;max-width:680px;background:#12121a}
 .seedcard b{color:#e8b34b}
@@ -48,9 +48,9 @@ button{font:inherit;cursor:pointer}
 .plot .bar{width:80%;height:6px;background:#26262e;border-radius:99px;overflow:hidden}
 .plot .bar i{display:block;height:100%;background:#7fc97f;border-radius:99px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.act{flex:1 1 140px;min-width:0;border-radius:12px;padding:12px 10px;border:1px solid #34343e;background:#1a1a22;color:#f2f0ea;font-size:16px;overflow-wrap:anywhere}
-.act.primary{background:#e8b34b;color:#17130a;border-color:#e8b34b;font-weight:700}
-.act:disabled{opacity:.45;cursor:default}
+.actions .btn{flex:1 1 140px;min-width:0;border-radius:12px;padding:12px 10px;font-size:16px;overflow-wrap:anywhere}
+.btn.primary{background:#e8b34b;color:#17130a;border-color:#e8b34b;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
 .log{margin-top:14px;background:#12121a;border:1px solid #26262e;border-radius:12px;padding:12px 14px;font-size:15px;min-height:56px}
 .log p{margin:0}
 .stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-width:680px}
@@ -117,7 +117,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:#e8b34b;--dawn-max:920px;--dawn-line:#26262e">
   <div class="dawn-header__inner">
     <a class="dawn-header__brand" href="/" aria-label="Dawn Buddha home"><img src="/favicon.svg" alt="" width="40" height="40"><span>Dawn Buddha</span></a>
-    <div class="dawn-header__actions"><button class="lang" id="langBtn" type="button">繁中</button></div>
+    <div class="dawn-header__actions"><button class="btn" id="langBtn" type="button">繁中</button></div>
   </div>
 </header>
 <!--/dawn-chrome:header-->
@@ -156,8 +156,8 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
   <div class="palette" id="palette"></div>
   <div class="garden" id="garden"></div>
   <div class="actions">
-    <button class="act primary" id="btnDay" type="button"></button>
-    <button class="act" id="btnBreathe" type="button"></button>
+    <button class="btn primary" id="btnDay" type="button"></button>
+    <button class="btn" id="btnBreathe" type="button"></button>
   </div>
   <div class="log" id="log" aria-live="polite"></div>
   <button class="reset" id="btnReset" type="button"></button>
