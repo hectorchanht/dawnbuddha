@@ -11,7 +11,7 @@ product Hector named for this library on 2026-11-29. Its path doctrine:
 （感悟）, and only then learn their classics (Queue B); places (Queue C)
 deepen both. When a Queue A life ships, also add its card to the OpenClassics
 Lives shelf and its classic to the Classics shelf in
-`~/workspace/build-openclassics/index.html` and redeploy that site in the
+`index.html` of a fresh `openclassics` clone (rule 0) and push it in the
 same run (project `openclassics`, repo `hectorchanht/openclassics`).
 
 ## The Sages series + the 3-to-90 standard (Hector 2026-11-21, shipped 2026-12-01)
@@ -25,6 +25,14 @@ the same layer. `node --test test/` fails if any of this goes missing.
 
 ## The rules every expansion run obeys
 
+0. **Start from the live main, never from a saved copy.** Every run begins with
+   a fresh `git clone --depth 1` of `hectorchanht/dawnbuddha` (and of
+   `hectorchanht/openclassics` when its shelves change) into a new empty
+   folder. Read this file there, edit only there, push only from there. Do not
+   edit or push `~/workspace/build-*` copies: stale ones undid other people's
+   work on 2026-12-13 (a715e67) and 2026-12-27 (ba5909f, openclassics 1f5456a).
+   Just before the push, fetch main again: if it moved, start again from the
+   new main and re-apply only your own change.
 1. **One item per run.** Finish it fully (author → gate → deploy → push →
    live-verify → mark done here with date + commit) or leave it unchecked
    with a note on what blocked it.
@@ -52,11 +60,19 @@ the same layer. `node --test test/` fails if any of this goes missing.
    script; Playwright playtest at 360px: shelf renders the new card, the
    new course walks start-to-finish, seed is granted and plantable, zero
    page errors, NO STRETCH. A failed gate = no deploy; note it here.
-5. **Ship the Dawn way.** Copy index.html + courses.js to `dist/`, deploy
-   with `~/workspace/venvs/deploy/bin/python ~/workspace/pages-deploy-dir.py
-   dawnbuddha <dist>`, push the same files to `hectorchanht/dawnbuddha`
-   with `~/workspace/gh-push-files.py`, purge the dawnstudio.app zone,
-   live-verify MD5 equality. Update README status counts when they change.
+   Also `node --test test/*.test.js` and `node scripts/dawn-chrome.mjs check`
+   in that fresh clone (shared chrome, `.btn`, Chinese README), and read
+   `git diff origin/main`: every removed line must be one you meant to remove.
+5. **Ship the Dawn way.** Pushing to `main` IS the deploy: Cloudflare Pages
+   builds every push. Do not run `pages-deploy-dir.py`; a folder holding only
+   index.html + courses.js would publish the site without its 404 page and
+   path allowlist. Push from the fresh clone (`git push`, or
+   `~/workspace/gh-push3.py` with files of that clone, never of another
+   folder), purge the dawnstudio.app zone,
+   live-verify MD5 equality. When the status or counts change, update BOTH
+   `README.md` (Traditional Chinese, the default) and `README.en.md`
+   (English), in this repo and in openclassics. Never put English in
+   `README.md`.
 6. **Report** the finished expansion to the delivery chat in investor form:
    what life/chapter was added, that gates passed, the commit.
 
