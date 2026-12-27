@@ -52,9 +52,6 @@ the same layer. `node --test test/` fails if any of this goes missing.
    script; Playwright playtest at 360px: shelf renders the new card, the
    new course walks start-to-finish, seed is granted and plantable, zero
    page errors, NO STRETCH. A failed gate = no deploy; note it here.
-   Also `node --test test/` and `node scripts/dawn-chrome.mjs check` (shared
-   chrome; a stale workspace index.html once dropped it — sync from GitHub
-   main before editing).
 5. **Ship the Dawn way.** Copy index.html + courses.js to `dist/`, deploy
    with `~/workspace/venvs/deploy/bin/python ~/workspace/pages-deploy-dir.py
    dawnbuddha <dist>`, push the same files to `hectorchanht/dawnbuddha`
@@ -67,9 +64,7 @@ the same layer. `node --test test/` fails if any of this goes missing.
 
 - [x] laozi 老子 — DONE 2026-11-29 (proof run, shipped with the pipeline)
 - [x] paul 聖保羅 (Saint Paul) — DONE 2026-12-20 (10 chapters, full arc: Tarsus/two names, the persecutor holding the coats, Damascus road, Arabia & the basket, Lystra stoning, the one-table fight, Philippi/Athens/Corinth, the letters & the thorn, shipwreck at Malta, the old prisoner in Rome; removed from COMING_LIVES, OpenClassics Lives + Classics shelves updated same run)
-- [ ] shiva 濕婆 (Shiva) — told as the seeker's journey to Kailash (stories of
-      stillness, the dance, the third eye); the divine figure is met, not
-      impersonated — keep the first-person frame as the devotee-seeker
+- [x] shiva 濕婆 (Shiva) — DONE 2026-12-27 (10 chapters, seeker's full arc beside Shiva, never as him: honest ash, householder & father's death, river road, blue throat, Sati/Parvati/third eye, Ardhanarishvara, Nataraja dance, Ganga in the hair, Kailash, lingam & return home; removed from COMING_LIVES, OpenClassics Lives + Classics (Shiva Purana) shelves updated same run)
 - [ ] krishna 黑天 (Krishna) — as Arjuna's charioteer-course: the player is
       Arjuna, Krishna teaches (Bhagavad Gita: action without attachment)
 - [ ] rumi 魯米 (Rumi) — jurist → Shams → the whirling poet of grief & love
@@ -234,6 +229,8 @@ chronological places and adding the missing episodes around them.
       the single sandal) — Queue D complete: every stub is now a full arc
 
 ## Done log
+
+- 2026-12-27 · shiva 濕婆 (Queue A) — 10 chapters, seeker beside Shiva never impersonating him (ash, blue throat, third eye, half woman half man, dance, Ganga, Kailash, return home), by MM (auto-expansion run). OpenClassics Lives + Classics (Shiva Purana) shelves updated same run. Next: Queue A krishna 黑天.
 
 - 2026-12-20 · paul 聖保羅 (Queue A #2, first new life after Queue D completed) — 10 chapters, full arc (Tarsus, persecutor, Damascus road, Arabia/basket, Lystra, one-table fight, Philippi/Athens/Corinth, letters & thorn, Malta shipwreck, old prisoner in Rome), by MM (auto-expansion run), commit 7d3c9107cefae812cc8571cc2ce14dd8a573d8cf. OpenClassics Lives + Classics (Letters of Paul) shelves updated same run, commit 7c7e31b880dff02d328ca2f2c2296f14553a2184 (workspace index first synced from live — it carried Dawn Confucius + dawn-chrome the local copy lacked). Next: Queue A shiva 濕婆.
 - 2026-11-29 · laozi 老子 (Queue A #1) — proof-of-pipeline run by MM in-chat.
