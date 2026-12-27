@@ -230,7 +230,7 @@ chronological places and adding the missing episodes around them.
 
 ## Done log
 
-- 2026-12-27 · shiva 濕婆 (Queue A) — 10 chapters, seeker beside Shiva never impersonating him (ash, blue throat, third eye, half woman half man, dance, Ganga, Kailash, return home), by MM (auto-expansion run). OpenClassics Lives + Classics (Shiva Purana) shelves updated same run. Next: Queue A krishna 黑天.
+- 2026-12-27 · shiva 濕婆 (Queue A) — 10 chapters, seeker beside Shiva never impersonating him (ash, blue throat, third eye, half woman half man, dance, Ganga, Kailash, return home), by MM (auto-expansion run), commit ba5909ff03834182094d0ffa707bc4ca0e57992b. OpenClassics Lives + Classics (Shiva Purana) shelves updated same run, commit 1f5456af360ccbfdee267d649defa224c5b0835e. Next: Queue A krishna 黑天.
 
 - 2026-12-20 · paul 聖保羅 (Queue A #2, first new life after Queue D completed) — 10 chapters, full arc (Tarsus, persecutor, Damascus road, Arabia/basket, Lystra, one-table fight, Philippi/Athens/Corinth, letters & thorn, Malta shipwreck, old prisoner in Rome), by MM (auto-expansion run), commit 7d3c9107cefae812cc8571cc2ce14dd8a573d8cf. OpenClassics Lives + Classics (Letters of Paul) shelves updated same run, commit 7c7e31b880dff02d328ca2f2c2296f14553a2184 (workspace index first synced from live — it carried Dawn Confucius + dawn-chrome the local copy lacked). Next: Queue A shiva 濕婆.
 - 2026-11-29 · laozi 老子 (Queue A #1) — proof-of-pipeline run by MM in-chat.
