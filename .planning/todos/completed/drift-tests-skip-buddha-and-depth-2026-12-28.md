@@ -9,3 +9,6 @@ Severity: medium. Source: `.planning/audits/drift-2026-12-28.md` D7, checked at 
 
 ## Do
 Load the Buddha course in the format test, assert 8+ chapters for every life, and compare README counts with the code.
+
+## Done
+`test/lives.test.js`: Buddha format, 8+ chapters for all 11 lives, and life/chapter counts in both READMEs.
