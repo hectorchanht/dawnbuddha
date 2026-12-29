@@ -56,6 +56,53 @@ test("blocked analytics never breaks the page", () => {
   assert.equal(p.w.S.bank, 1);
 });
 
+test("a returning visitor keeps the same anonymous id and is counted as a return", () => {
+  const first = open();
+  const id = first.data["dawn-anon-id"];
+  first.data["dawn-last-visit"] = String(Date.now() - 3 * 86400000);
+  const p = open({ data: first.data });
+  p.w.DA.flush();
+  assert.deepEqual(events(p).map((e) => e.event), ["session_start", "return_visit", "pageview"]);
+  assert.equal(events(p)[1].properties.days_since_last, 3);
+  for (const e of events(p)) { assert.equal(e.distinct_id, id); assert.equal(e.properties.is_returning, true); }
+});
+
+test("events go out once: at ten in the queue, and when the tab is hidden", () => {
+  const p = open(); // two events queued by the visit itself
+  for (let i = 0; i < 7; i++) p.w.DA.track("milestone", { n: i });
+  assert.equal(p.sent.length, 0);
+  p.w.DA.track("milestone", { n: 7 });
+  assert.deepEqual(p.sent.map((s) => s.body.batch.length), [10]);
+  p.w.DA.track("milestone", { n: 8 });
+  p.fire("visibilitychange");
+  assert.equal(p.sent.length, 1, "still visible, nothing sent");
+  p.w.document.visibilityState = "hidden";
+  p.fire("visibilitychange"); p.fire("visibilitychange");
+  assert.deepEqual(p.sent.map((s) => s.body.batch.length), [10, 1]);
+});
+
+test("a refused beacon falls back to fetch with the same events, and a failed fetch is swallowed", async () => {
+  const calls = [];
+  const p = open({ beacon: () => false, fetch: (url, init) => { calls.push({ url, init }); return Promise.reject(new Error("offline")); } });
+  p.w.DA.flush();
+  await new Promise(setImmediate); // an unhandled rejection would fail this test
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /^https:\/\/us\.i\.posthog\.com\/batch\/$/);
+  assert.equal(calls[0].init.keepalive, true);
+  assert.deepEqual(JSON.parse(calls[0].init.body).batch.map((e) => e.event), ["session_start", "pageview"]);
+});
+
+test("opting back in counts again from the next visit, under a new id", () => {
+  const p = open();
+  const id = p.data["dawn-anon-id"];
+  p.w.DA.setOptOut(true);
+  p.w.DA.setOptOut(false);
+  const again = open({ data: p.data });
+  again.w.DA.flush();
+  assert.ok(again.sent.length > 0);
+  assert.notEqual(again.data["dawn-anon-id"], id);
+});
+
 test("BUG D1: the page offers the opt-out it promises", { todo: "drift-analytics-opt-out-missing-2026-12-28.md" }, () => {
   const calls = html.replace(/\/\*[\s\S]*?\*\//g, "").match(/DA\.setOptOut\(/g);
   assert.ok(calls, "nothing on the page calls DA.setOptOut");
