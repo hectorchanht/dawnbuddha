@@ -6,9 +6,14 @@
   "exclude": [
     "/",
     "/404",
+    "/apple-touch-icon.png",
     "/courses.js",
     "/dawn-chrome.json",
     "/favicon.svg",
-    "/og.png"
+    "/icon-192.png",
+    "/icon-512-maskable.png",
+    "/icon-512.png",
+    "/og.png",
+    "/site.webmanifest"
   ]
 }
